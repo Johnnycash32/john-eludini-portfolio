@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Eludini John Olumide — multidisciplinary technology enthusiast building OrbitIQ (paper-trading platform), CertWatch (SSL/TLS monitoring) and VulnScope (web vulnerability assessment). Software, cybersecurity, Linux systems and 3D design technology." />
+  <meta name="description" content="Eludini John Olumide: multidisciplinary technology enthusiast building OrbitIQ (paper-trading platform), CertWatch (SSL/TLS monitoring) and VulnScope (web vulnerability assessment). Software, cybersecurity, Linux systems and 3D design technology." />
   <meta name="theme-color" content="#050b14" />
   <title>Eludini John Olumide | Technology, Security &amp; Creativity</title>
   <style>
@@ -138,8 +138,16 @@
     .frame-bar span{margin-left:8px;text-transform:uppercase}
     .frame img.main{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
-    .thumbs{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
-    .thumb{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;width:86px;height:52px;flex:none;opacity:.65;transition:all .2s}
+    .stage{position:relative;background:#0b1a2e}
+    .stage-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(150,220,255,.35);background:rgba(5,11,20,.62);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s ease,border-color .2s ease}
+    .stage-btn:hover{border-color:var(--mint)}
+    .stage-btn svg{width:19px;height:19px}
+    .stage-btn.prev{left:12px}
+    .stage-btn.next{right:12px}
+    .frame:hover .stage-btn,.frame:focus-within .stage-btn{opacity:1}
+    @media(hover:none){.stage-btn{opacity:.92}}
+    .thumbs{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+    .thumb{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;flex:0 0 134px;height:75px;opacity:.65;transition:all .2s;scroll-snap-align:start}
     .thumb img{width:100%;height:100%;object-fit:cover}
     .thumb:hover{opacity:1}
     .thumb[aria-current="true"]{border-color:var(--mint);opacity:1}
@@ -241,7 +249,7 @@
       .portrait-tag{left:16px;right:16px;bottom:16px}
       .stat{min-width:calc(50% - 7px)}
       .actions .button{flex:1 1 100%}
-      .thumb{width:68px;height:44px}
+      .thumb{flex-basis:104px;height:59px}
       .dialog-in{padding:22px}
       form{padding:22px}
     }
@@ -249,7 +257,7 @@
       html{scroll-behavior:auto}
       .orb,.ticker-track{animation:none}
       .reveal{opacity:1;transform:none;transition:none}
-      .button,.evo,.skill-card,.contact-card{transition:none}
+      .button,.evo,.skill-card,.contact-card,.stage-btn{transition:none}
     }
   </style>
 </head>
@@ -258,7 +266,7 @@
   <header>
     <div class="wrap">
       <nav aria-label="Main navigation">
-        <a class="brand" href="#home" aria-label="Eludini John Olumide — home"><span class="brand-mark">EJ</span>John<span>.</span></a>
+        <a class="brand" href="#home" aria-label="Eludini John Olumide: home"><span class="brand-mark">EJ</span>John<span>.</span></a>
         <div class="navlinks" id="navlinks">
           <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
         </div>
@@ -287,7 +295,7 @@
         <div>
           <span class="eyebrow">Software · Security · Linux · 3D Design</span>
           <h1>Eludini John Olumide<br /><span class="grad-text">Building at the intersection of technology, security &amp; creativity.</span></h1>
-          <h2>I turn knowledge into products — trading systems, security tools and digital environments.</h2>
+          <h2>I turn knowledge into products: trading systems, security tools and digital environments.</h2>
           <p class="intro">I’m a multidisciplinary technology enthusiast with a background in computer engineering, creative design and cybersecurity. I enjoy transforming ideas into practical digital products and exploring how technology can solve real-world problems.</p>
           <div class="actions">
             <a class="button primary" href="#projects">View My Projects
@@ -327,7 +335,7 @@
     <section id="about">
       <div class="wrap about-grid">
         <aside class="about-card reveal">
-          <blockquote>“I don’t just design spaces; I design how they function intelligently — and now I build the software behind them.”</blockquote>
+          <blockquote>“I don’t just design spaces; I design how they function intelligently: and now I build the software behind them.”</blockquote>
           <p>My work sits at the meeting point of visual character, practical function and technology: first in physical spaces, now increasingly in the systems and interfaces that run on them.</p>
           <div class="chips">
             <span class="chip">Computer Engineering</span><span class="chip">Software Development</span><span class="chip">Ethical Hacking</span><span class="chip">3D Design Technology</span><span class="chip">Linux &amp; Docker</span>
@@ -336,13 +344,13 @@
         <div class="about-copy reveal">
           <div class="kicker">A little about me</div>
           <h2>Creative thinking. Technical curiosity. <span class="grad-text">Builder’s mindset.</span></h2>
-          <p>As a 3D Design Technologist at Lifemate Furniture, I think about how people experience and use a space — not only how it looks. That same systems thinking carries into code: how a product behaves under real conditions, where it can fail, and how to make it safer and more useful.</p>
-          <p>My foundation in computer engineering and software development is growing through the Tech4Africans Scholarship and TechCrush’s ethical hacking training — learning how systems, networks and security fit together. The result is a portfolio of working products: a paper-trading command centre, an SSL/TLS monitoring service, and a vulnerability-assessment platform I led as capstone team lead.</p>
+          <p>As a 3D Design Technologist at Lifemate Furniture, I think about how people experience and use a space: not only how it looks. That same systems thinking carries into code: how a product behaves under real conditions, where it can fail, and how to make it safer and more useful.</p>
+          <p>My foundation in computer engineering and software development is growing through the Tech4Africans Scholarship and TechCrush’s ethical hacking training: learning how systems, networks and security fit together. The result is a portfolio of working products: a paper-trading command centre, an SSL/TLS monitoring service, and a vulnerability-assessment platform I led as capstone team lead.</p>
           <div class="evolution">
-            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><div><h3>Computer engineering</h3><p>Hardware, software and how machines actually work — the foundation everything else stands on.</p></div></div>
-            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><div><h3>Creative &amp; 3D design</h3><p>Interior design technology at Lifemate Furniture — spaces designed for function first, beauty second.</p></div></div>
-            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><div><h3>Software development</h3><p>Python services, trading systems and security tooling — ideas turned into running products.</p></div></div>
-            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Ethical hacking &amp; cybersecurity</h3><p>Learning to attack systems responsibly so I can build and assess them defensively — with TechCrush.</p></div></div>
+            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><div><h3>Computer engineering</h3><p>Hardware, software and how machines actually work: the foundation everything else stands on.</p></div></div>
+            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zM3 7l9 5 9-5M12 12v10"/></svg></span><div><h3>Creative &amp; 3D design</h3><p>Interior design technology at Lifemate Furniture: spaces designed for function first, beauty second.</p></div></div>
+            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><div><h3>Software development</h3><p>Python services, trading systems and security tooling: ideas turned into running products.</p></div></div>
+            <div class="evo"><span class="evo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Ethical hacking &amp; cybersecurity</h3><p>Learning to attack systems responsibly so I can build and assess them defensively: with TechCrush.</p></div></div>
           </div>
         </div>
       </div>
@@ -353,7 +361,7 @@
       <div class="wrap">
         <div class="reveal">
           <div class="kicker">Selected work</div>
-          <h2>Featured projects — <span class="grad-text">built, not just studied.</span></h2>
+          <h2>Featured projects: <span class="grad-text">built, not just studied.</span></h2>
           <p class="lead">Real products from my machine and my repositories: screenshots captured from the running applications. Open any project for its full story, what is implemented, and what is still on the roadmap.</p>
         </div>
 
@@ -362,7 +370,7 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>ORBITIQ · Dashboard</span></div>
-              <img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ intelligent market command centre dashboard" width="1600" height="900" />
+              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ intelligent market command centre dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="ORBITIQ image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/orbitiq/dashboard.jpg" data-alt="ORBITIQ intelligent market command centre dashboard"><img src="assets/projects/orbitiq/dashboard.jpg" alt="" loading="lazy" /></button>
                 <button class="thumb" type="button" data-full="assets/projects/orbitiq/login.jpg" data-alt="ORBITIQ sign-in screen"><img src="assets/projects/orbitiq/login.jpg" alt="" loading="lazy" /></button>
@@ -373,8 +381,8 @@
           <div class="project-copy">
             <div class="cat">Financial Technology · Trading Technology</div>
             <h3>ORBITIQ</h3>
-            <p class="role">Designer &amp; builder — paper-trading platform</p>
-            <p>An intelligent market command centre that coordinates market research, specialist agents, risk analysis and paper-trading workflows in one interface. Six observable agents — evidence, signal, chart, risk, execution and notifications — revolve around one decision pipeline, with every trade simulated and every risk measured.</p>
+            <p class="role">Designer &amp; builder: paper-trading platform</p>
+            <p>An intelligent market command centre that coordinates market research, specialist agents, risk analysis and paper-trading workflows in one interface. Six observable agents: evidence, signal, chart, risk, execution and notifications: revolve around one decision pipeline, with every trade simulated and every risk measured.</p>
             <div class="status-line"><span class="status-dot"></span><span><b>Implemented &amp; running locally.</b> Paper-first by design: live broker routing is intentionally disabled until testnet verification and reconciliation checks pass.</span></div>
             <div class="chips"><span class="chip">Python</span><span class="chip">REST &amp; WebSocket market data</span><span class="chip">Risk engine</span><span class="chip">Backtesting</span><span class="chip">Bybit / Binance adapters</span><span class="chip">Vanilla JS dashboard</span></div>
             <div class="project-actions">
@@ -389,7 +397,7 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>CertWatch · Monitoring dashboard</span></div>
-              <img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch SSL/TLS certificate monitoring dashboard" width="1600" height="900" loading="lazy" />
+              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch SSL/TLS certificate monitoring dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="CertWatch image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/certwatch/dashboard.jpg" data-alt="CertWatch SSL/TLS certificate monitoring dashboard"><img src="assets/projects/certwatch/dashboard.jpg" alt="" loading="lazy" /></button>
                 <button class="thumb" type="button" data-full="assets/projects/certwatch/landing.jpg" data-alt="CertWatch landing page"><img src="assets/projects/certwatch/landing.jpg" alt="" loading="lazy" /></button>
@@ -400,9 +408,9 @@
           <div class="project-copy">
             <div class="cat">Cybersecurity · SSL/TLS Monitoring</div>
             <h3>CertWatch</h3>
-            <p class="role">Builder — SSL/TLS certificate monitoring service</p>
-            <p>Expired certificates cause outages and erode trust. CertWatch proactively checks domains’ certificates — issuer, expiry and health — so problems are caught before they take a site down. It ships as a hardened FastAPI service: SSRF and private-IP protections, hashed scoped API keys, quota enforcement and usage tracking, with a server-rendered monitoring UI.</p>
-            <div class="status-line"><span class="status-dot"></span><span><b>Core platform implemented</b> — checker, monitoring dashboard, API keys and Celery workers. Rollout hardening continues per the repository roadmap.</span></div>
+            <p class="role">Builder: SSL/TLS certificate monitoring service</p>
+            <p>Expired certificates cause outages and erode trust. CertWatch proactively checks domains’ certificates: issuer, expiry and health: so problems are caught before they take a site down. It ships as a hardened FastAPI service: SSRF and private-IP protections, hashed scoped API keys, quota enforcement and usage tracking, with a server-rendered monitoring UI.</p>
+            <div class="status-line"><span class="status-dot"></span><span><b>Core platform implemented</b>: checker, monitoring dashboard, API keys and Celery workers. Rollout hardening continues per the repository roadmap.</span></div>
             <div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy · Alembic</span><span class="chip">Celery · Redis</span><span class="chip">Docker</span><span class="chip">Jinja2</span></div>
             <div class="project-actions">
               <button class="button primary" type="button" data-open-dialog="dialog-certwatch">Explore CertWatch</button>
@@ -416,7 +424,7 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>VulnScope · Security dashboard</span></div>
-              <img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope web vulnerability assessment dashboard" width="1600" height="900" loading="lazy" />
+              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope web vulnerability assessment dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="VulnScope image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/vulnscope/dashboard.jpg" data-alt="VulnScope web vulnerability assessment dashboard"><img src="assets/projects/vulnscope/dashboard.jpg" alt="" loading="lazy" /></button>
                 <button class="thumb" type="button" data-full="assets/projects/vulnscope/login.jpg" data-alt="VulnScope sign-in screen"><img src="assets/projects/vulnscope/login.jpg" alt="" loading="lazy" /></button>
@@ -427,8 +435,8 @@
           <div class="project-copy">
             <div class="cat">Cybersecurity · Web Vulnerability Assessment</div>
             <h3>VulnScope</h3>
-            <p class="role">Team Lead — capstone: Automated Web Vulnerability Assessment &amp; Security Recommendation Platform</p>
-            <p>An end-to-end platform that verifies you own a target, scans it with OWASP ZAP, enriches findings with CVE/CVSS data, and turns results into prioritised, exportable reports. I led the team across product direction and UI/UX — from the Chart.js dashboard and severity breakdowns to the ownership-verification flows that make scanning safe and authorised.</p>
+            <p class="role">Team Lead: capstone: Automated Web Vulnerability Assessment &amp; Security Recommendation Platform</p>
+            <p>An end-to-end platform that verifies you own a target, scans it with OWASP ZAP, enriches findings with CVE/CVSS data, and turns results into prioritised, exportable reports. I led the team across product direction and UI/UX: from the Chart.js dashboard and severity breakdowns to the ownership-verification flows that make scanning safe and authorised.</p>
             <div class="status-line"><span class="status-dot"></span><span><b>Implemented:</b> auth, ownership verification, ZAP scanning, reporting, scheduled scans, scan comparison and CertWatch integration. <b>Planned:</b> email/Slack/webhook notifications.</span></div>
             <div class="chips"><span class="chip">FastAPI</span><span class="chip">OWASP ZAP</span><span class="chip">Celery · Redis</span><span class="chip">PostgreSQL</span><span class="chip">Jinja2 · Chart.js</span><span class="chip">Docker</span><span class="chip">WeasyPrint</span></div>
             <div class="project-actions">
@@ -442,7 +450,7 @@
         <article class="project reverse reveal" id="project-linux">
           <div class="project-visual">
             <div class="terminal" role="img" aria-label="Terminal showing the development workflow used for VulnScope and CertWatch: Docker Compose, migrations, the app server, tests and linting">
-              <div class="frame-bar" style="background:rgba(255,255,255,.04)"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>dev-workflow — terminal</span></div>
+              <div class="frame-bar" style="background:rgba(255,255,255,.04)"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>dev-workflow: terminal</span></div>
               <pre><span class="p">$</span> docker compose up --build
 <span class="c"># api · db · redis · zap · celery_worker</span>
 <span class="p">$</span> alembic upgrade head
@@ -456,9 +464,9 @@
           <div class="project-copy">
             <div class="cat">Operating Systems · Computer Engineering</div>
             <h3>Linux &amp; Systems</h3>
-            <p class="role">Daily driver for building — Linux environments, containers &amp; terminals</p>
-            <p>My projects live on Linux: containerised services (PostgreSQL, Redis, OWASP ZAP) orchestrated with Docker Compose, cloud VM deployment targets, and terminal-driven workflows for migrations, testing and debugging. Comfortable where production actually runs — boring, reliable and inspectable.</p>
-            <div class="status-line"><span class="status-dot"></span><span><b>Practical, evidenced by the stacks above</b> — five-service Docker deployments and reproducible dev environments, from this machine to a Linux VM.</span></div>
+            <p class="role">Daily driver for building: Linux environments, containers &amp; terminals</p>
+            <p>My projects live on Linux: containerised services (PostgreSQL, Redis, OWASP ZAP) orchestrated with Docker Compose, cloud VM deployment targets, and terminal-driven workflows for migrations, testing and debugging. Comfortable where production actually runs: boring, reliable and inspectable.</p>
+            <div class="status-line"><span class="status-dot"></span><span><b>Practical, evidenced by the stacks above</b>: five-service Docker deployments and reproducible dev environments, from this machine to a Linux VM.</span></div>
             <div class="chips"><span class="chip">Linux</span><span class="chip">Docker · Compose</span><span class="chip">WSL</span><span class="chip">Terminal workflows</span><span class="chip">Kali Linux (learning)</span><span class="chip">Cloud VM deployment</span></div>
             <div class="project-actions">
               <button class="button primary" type="button" data-open-dialog="dialog-linux">Explore Linux &amp; Systems</button>
@@ -472,21 +480,21 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>3D Design · Club house project</span></div>
-              <img class="main gallery-main" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior design visualisation" width="1600" height="900" loading="lazy" />
+              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior design visualisation" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="3D design image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/3d-design/club-interior.jpg" data-alt="Club house interior design visualisation"><img src="assets/projects/3d-design/club-interior.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-1.jpg" data-alt="Club house design view one"><img src="assets/projects/3d-design/clubhouse-1.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-2.jpg" data-alt="Club house design view two"><img src="assets/projects/3d-design/clubhouse-2.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/3d-design/floor-plan.jpg" data-alt="Floor plan drawing"><img src="assets/projects/3d-design/floor-plan.jpg" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-1.jpg" data-fit="contain" data-alt="Club house design view one"><img src="assets/projects/3d-design/clubhouse-1.jpg" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-2.jpg" data-fit="contain" data-alt="Club house design view two"><img src="assets/projects/3d-design/clubhouse-2.jpg" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-full="assets/projects/3d-design/floor-plan.jpg" data-fit="contain" data-alt="Floor plan drawing"><img src="assets/projects/3d-design/floor-plan.jpg" alt="" loading="lazy" /></button>
               </div>
             </div>
           </div>
           <div class="project-copy">
             <div class="cat">Creative Technology · Interior Design</div>
             <h3>3D Design Technology</h3>
-            <p class="role">3D Design Technologist — Lifemate Furniture</p>
-            <p>Where it started: designing real spaces that people live and work in. From floor plans and CAD drawings to visualised interiors, this foundation in spatial thinking now informs how I design interfaces and digital environments — structure first, experience always.</p>
-            <div class="status-line"><span class="status-dot"></span><span><b>Professional practice at Lifemate Furniture</b> — CAD production drawings and interior visualisation for client projects, including the club house work shown here.</span></div>
+            <p class="role">3D Design Technologist: Lifemate Furniture</p>
+            <p>Where it started: designing real spaces that people live and work in. From floor plans and CAD drawings to visualised interiors, this foundation in spatial thinking now informs how I design interfaces and digital environments: structure first, experience always.</p>
+            <div class="status-line"><span class="status-dot"></span><span><b>Professional practice at Lifemate Furniture</b>: CAD production drawings and interior visualisation for client projects, including the club house work shown here.</span></div>
             <div class="chips"><span class="chip">AutoCAD</span><span class="chip">3D visualisation</span><span class="chip">Blender</span><span class="chip">AiHouse</span><span class="chip">Interior design technology</span><span class="chip">Space planning</span></div>
             <div class="project-actions">
               <button class="button primary" type="button" data-open-dialog="dialog-3d">Explore 3D Design</button>
@@ -502,15 +510,15 @@
       <div class="wrap">
         <div class="reveal">
           <div class="kicker">Technical skills</div>
-          <h2>Skills with receipts — <span class="grad-text">labelled honestly.</span></h2>
+          <h2>Skills with receipts: <span class="grad-text">labelled honestly.</span></h2>
           <p class="lead">“Practical” means I have built and run it in the projects above. “Working knowledge” means I can use it confidently with room to deepen. Still learning is still on the journey.</p>
         </div>
         <div class="skills-grid">
           <article class="skill-card reveal">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Development &amp; Engineering</h3>
-            <p>Server-side Python services and the interfaces around them — from trading engines to security platforms.</p>
+            <p>Server-side Python services and the interfaces around them: from trading engines to security platforms.</p>
             <ul class="skill-list">
-              <li>Python — FastAPI &amp; stdlib services <span class="level practical">Practical</span></li>
+              <li>Python: FastAPI &amp; stdlib services <span class="level practical">Practical</span></li>
               <li>REST APIs, WebSocket data feeds <span class="level practical">Practical</span></li>
               <li>SQLAlchemy · Alembic migrations <span class="level practical">Practical</span></li>
               <li>Jinja2 server-rendered UIs · vanilla JS/CSS <span class="level practical">Practical</span></li>
@@ -525,7 +533,7 @@
             <ul class="skill-list">
               <li>Web vulnerability assessment (OWASP ZAP) <span class="level practical">Practical</span></li>
               <li>SSL/TLS certificate monitoring <span class="level practical">Practical</span></li>
-              <li>Secure auth design — JWT · bcrypt · sessions <span class="level practical">Practical</span></li>
+              <li>Secure auth design: JWT · bcrypt · sessions <span class="level practical">Practical</span></li>
               <li>SSRF-safe outbound fetching <span class="level working">Working</span></li>
               <li>Ethical hacking fundamentals (TechCrush) <span class="level working">Working</span></li>
               <li>Reconnaissance &amp; Linux security labs (Kali) <span class="level">Learning</span></li>
@@ -567,12 +575,12 @@
           <h2>From hardware to <span class="grad-text">hacking to shipping products.</span></h2>
         </div>
         <div class="journey-wrap">
-          <div class="step reveal"><span class="when">Foundation</span><h3>Computer engineering</h3><p>Built my base in how computers work — hardware, software and troubleshooting — before writing a line of product code.</p></div>
+          <div class="step reveal"><span class="when">Foundation</span><h3>Computer engineering</h3><p>Built my base in how computers work: hardware, software and troubleshooting: before writing a line of product code.</p></div>
           <div class="step reveal"><span class="when">Design</span><h3>3D Design Technologist, Lifemate Furniture</h3><p>Designing interiors professionally: CAD drawings, space planning and visualisations where function drives form.</p></div>
           <div class="step reveal"><span class="when">Growth</span><h3>Tech4Africans Scholarship</h3><p>Structured growth in technology through the Tech4Africans Scholarship programme.</p></div>
-          <div class="step reveal"><span class="when">Security</span><h3>TechCrush ethical hacking training</h3><p>Hands-on ethical hacking: Linux, networking, reconnaissance and responsible security — the attacker’s view, learned legally.</p></div>
+          <div class="step reveal"><span class="when">Security</span><h3>TechCrush ethical hacking training</h3><p>Hands-on ethical hacking: Linux, networking, reconnaissance and responsible security: the attacker’s view, learned legally.</p></div>
           <div class="step reveal"><span class="when">Building</span><h3>ORBITIQ &amp; CertWatch</h3><p>Turned learning into products: a paper-trading command centre with a risk-first agent pipeline, and an SSL/TLS monitoring service with hardened APIs.</p></div>
-          <div class="step reveal"><span class="when">Leadership</span><h3>VulnScope capstone — Team Lead</h3><p>Led my team building an automated vulnerability assessment platform: ownership verification, ZAP scanning, CVE/CVSS enrichment, reporting — with CertWatch built in.</p></div>
+          <div class="step reveal"><span class="when">Leadership</span><h3>VulnScope capstone: Team Lead</h3><p>Led my team building an automated vulnerability assessment platform: ownership verification, ZAP scanning, CVE/CVSS enrichment, reporting: with CertWatch built in.</p></div>
         </div>
       </div>
     </section>
@@ -583,7 +591,7 @@
         <div class="reveal">
           <div class="kicker">Contact</div>
           <h2>Let’s build something <span class="grad-text">secure, useful and ambitious.</span></h2>
-          <p class="lead">Recruiters, collaborators and clients: the fastest way to reach me is email or LinkedIn. I reply personally — usually within a day.</p>
+          <p class="lead">Recruiters, collaborators and clients: the fastest way to reach me is email or LinkedIn. I reply personally: usually within a day.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-cards reveal">
@@ -601,16 +609,16 @@
             </a>
             <div class="contact-card">
               <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-              <span><small>Based in</small><strong>Nigeria — open to remote opportunities</strong></span>
+              <span><small>Based in</small><strong>Nigeria: open to remote opportunities</strong></span>
             </div>
           </div>
           <form id="contactForm" class="reveal">
             <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Jane Doe" /></label>
             <label>Subject<input name="subject" type="text" required placeholder="Opportunity / collaboration / question" /></label>
-            <label>Message<textarea name="message" required placeholder="Hi John — I saw your portfolio and…"></textarea></label>
+            <label>Message<textarea name="message" required placeholder="Hi John: I saw your portfolio and…"></textarea></label>
             <button class="button primary" type="submit">Send via email
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7zM22 2 11 13"/></svg></button>
-            <p class="hint">This opens your email app with the message pre-filled — nothing is stored on this website.</p>
+            <p class="hint">This opens your email app with the message pre-filled: nothing is stored on this website.</p>
           </form>
         </div>
       </div>
@@ -627,18 +635,18 @@
   <!-- PROJECT DIALOGS -->
   <dialog id="dialog-orbitiq" aria-labelledby="dialog-orbitiq-title">
     <div class="dialog-in">
-      <div class="dialog-head"><div><span class="kicker">Financial Technology</span><h3 id="dialog-orbitiq-title">ORBITIQ — Intelligent Market Command Centre</h3><p class="role">Designer &amp; builder · Paper-first trading platform</p></div>
+      <div class="dialog-head"><div><span class="kicker">Financial Technology</span><h3 id="dialog-orbitiq-title">ORBITIQ: Intelligent Market Command Centre</h3><p class="role">Designer &amp; builder · Paper-first trading platform</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close ORBITIQ details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ dashboard" width="1600" height="900" />
+      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="ORBITIQ previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/orbitiq/dashboard.jpg" data-alt="ORBITIQ intelligent market command centre dashboard"><img src="assets/projects/orbitiq/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/orbitiq/login.jpg" data-alt="ORBITIQ sign-in screen"><img src="assets/projects/orbitiq/login.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/orbitiq/icon-dark.png" data-alt="ORBITIQ application icon"><img src="assets/projects/orbitiq/icon-dark.png" alt="" loading="lazy" /></button>
         </div></div>
       <div class="dialog-cols">
-        <div><h4>What it is</h4><p>ORBITIQ gives traders a single interface to monitor markets, evaluate risk and simulate strategies without risking real capital. Every trade is paper. Every decision is evidence-based. Every risk is measured.</p><p>Six specialist agents — Raccoon (evidence), Eagle (signal), Hawk (chart structure), Lion (risk limits), Cheetah (paper execution) and Hare (notifications) — make each decision observable and explainable.</p></div>
+        <div><h4>What it is</h4><p>ORBITIQ gives traders a single interface to monitor markets, evaluate risk and simulate strategies without risking real capital. Every trade is paper. Every decision is evidence-based. Every risk is measured.</p><p>Six specialist agents: Raccoon (evidence), Eagle (signal), Hawk (chart structure), Lion (risk limits), Cheetah (paper execution) and Hare (notifications): make each decision observable and explainable.</p></div>
         <div><h4>Implemented</h4><ul><li>Paper-trading engine with independent risk validation, position sizing by equity and stop distance, daily-loss and profit-lock gates</li><li>Public market-data adapters (Bybit, Binance, Coinbase) with multi-provider chart failover and WebSocket streams</li><li>Moving-average crossover backtest with fees and slippage; Stoch RSI and VWAP indicators</li><li>Public lead monitor over Hyperliquid’s public leaderboard + read-only Bybit private-position monitoring</li><li>Bybit testnet-only connector with least-privilege keys; broker directory</li></ul>
-        <h4 style="margin-top:18px">Roadmap (planned, not claimed)</h4><ul><li>FastAPI service and React/TypeScript dashboard</li><li>Live mode — only after testnet verification, reconciliation and protective-order checks</li></ul></div>
+        <h4 style="margin-top:18px">Roadmap (planned, not claimed)</h4><ul><li>FastAPI service and React/TypeScript dashboard</li><li>Live mode: only after testnet verification, reconciliation and protective-order checks</li></ul></div>
       </div>
       <div class="chips" style="margin-top:20px"><span class="chip">Python</span><span class="chip">ThreadingHTTPServer</span><span class="chip">REST / WebSocket</span><span class="chip">Risk engineering</span><span class="chip">Backtesting</span><span class="chip">Vanilla JS</span></div>
       <div class="project-actions"><a class="button primary" href="https://github.com/Johnnycash32/Trading-Bot" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
@@ -647,17 +655,17 @@
 
   <dialog id="dialog-certwatch" aria-labelledby="dialog-certwatch-title">
     <div class="dialog-in">
-      <div class="dialog-head"><div><span class="kicker">Cybersecurity · SSL/TLS Monitoring</span><h3 id="dialog-certwatch-title">CertWatch — Certificate Monitoring</h3><p class="role">Builder · Proactive SSL/TLS expiry monitoring</p></div>
+      <div class="dialog-head"><div><span class="kicker">Cybersecurity · SSL/TLS Monitoring</span><h3 id="dialog-certwatch-title">CertWatch: Certificate Monitoring</h3><p class="role">Builder · Proactive SSL/TLS expiry monitoring</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close CertWatch details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch dashboard" width="1600" height="900" />
+      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="CertWatch previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/certwatch/dashboard.jpg" data-alt="CertWatch monitoring dashboard"><img src="assets/projects/certwatch/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/certwatch/landing.jpg" data-alt="CertWatch landing page"><img src="assets/projects/certwatch/landing.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/certwatch/login.jpg" data-alt="CertWatch sign-in screen"><img src="assets/projects/certwatch/login.jpg" alt="" loading="lazy" /></button>
         </div></div>
       <div class="dialog-cols">
-        <div><h4>What it is</h4><p>CertWatch watches domains’ TLS certificates for expiry and health — before an expired certificate becomes an outage, a browser warning, or a trust incident. Operators get issuer, expiry dates, days remaining and health status in one dashboard, with on-demand re-checks.</p><p>It follows a secure-by-default design: the checker resolves DNS, blocks private/reserved ranges (SSRF protection), connects only to validated public IPs with SNI, and enforces strict timeouts.</p></div>
-        <div><h4>Implemented</h4><ul><li>Safe SSL/TLS checker with IDNA normalisation and SSRF / private-IP / DNS protections</li><li>Monitoring dashboard with certificate health, history and re-check flows</li><li>API keys: generated once, SHA-256 hashed, scoped, revocable — with plan quotas and usage tracking</li><li>Celery workers and scheduler for background monitoring; Docker deployment</li><li>Integration-tested with VulnScope (see both repositories)</li></ul>
+        <div><h4>What it is</h4><p>CertWatch watches domains’ TLS certificates for expiry and health: before an expired certificate becomes an outage, a browser warning, or a trust incident. Operators get issuer, expiry dates, days remaining and health status in one dashboard, with on-demand re-checks.</p><p>It follows a secure-by-default design: the checker resolves DNS, blocks private/reserved ranges (SSRF protection), connects only to validated public IPs with SNI, and enforces strict timeouts.</p></div>
+        <div><h4>Implemented</h4><ul><li>Safe SSL/TLS checker with IDNA normalisation and SSRF / private-IP / DNS protections</li><li>Monitoring dashboard with certificate health, history and re-check flows</li><li>API keys: generated once, SHA-256 hashed, scoped, revocable: with plan quotas and usage tracking</li><li>Celery workers and scheduler for background monitoring; Docker deployment</li><li>Integration-tested with VulnScope (see both repositories)</li></ul>
         <h4 style="margin-top:18px">Roadmap</h4><ul><li>Per-minute rate limiting polish, deeper TLS version/cipher assessment, production rollout hardening</li></ul></div>
       </div>
       <div class="chips" style="margin-top:20px"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">Celery · Redis</span><span class="chip">Docker</span><span class="chip">Jinja2</span></div>
@@ -667,16 +675,16 @@
 
   <dialog id="dialog-vulnscope" aria-labelledby="dialog-vulnscope-title">
     <div class="dialog-in">
-      <div class="dialog-head"><div><span class="kicker">Cybersecurity · Vulnerability Assessment</span><h3 id="dialog-vulnscope-title">VulnScope — Security Assessment Platform</h3><p class="role">Team Lead · Capstone project</p></div>
+      <div class="dialog-head"><div><span class="kicker">Cybersecurity · Vulnerability Assessment</span><h3 id="dialog-vulnscope-title">VulnScope: Security Assessment Platform</h3><p class="role">Team Lead · Capstone project</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close VulnScope details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope dashboard" width="1600" height="900" />
+      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="VulnScope previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/vulnscope/dashboard.jpg" data-alt="VulnScope security dashboard"><img src="assets/projects/vulnscope/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/vulnscope/login.jpg" data-alt="VulnScope sign-in screen"><img src="assets/projects/vulnscope/login.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/vulnscope/logo.png" data-alt="VulnScope logo"><img src="assets/projects/vulnscope/logo.png" alt="" loading="lazy" /></button>
         </div></div>
       <div class="dialog-cols">
-        <div><h4>What it is</h4><p>VulnScope is an automated web vulnerability assessment and security recommendation platform — my team’s capstone, developed under my leadership. Before any scan runs, users must prove they own the target (token file, DNS TXT record, or HTML meta tag), with SSRF guards on every outbound fetch.</p><p>As team lead I drove product direction and UI/UX: the dashboard’s severity breakdowns, donut chart and trend sparklines, scan history and detail views, and report exports people can hand to stakeholders.</p></div>
+        <div><h4>What it is</h4><p>VulnScope is an automated web vulnerability assessment and security recommendation platform: my team’s capstone, developed under my leadership. Before any scan runs, users must prove they own the target (token file, DNS TXT record, or HTML meta tag), with SSRF guards on every outbound fetch.</p><p>As team lead I drove product direction and UI/UX: the dashboard’s severity breakdowns, donut chart and trend sparklines, scan history and detail views, and report exports people can hand to stakeholders.</p></div>
         <div><h4>Implemented</h4><ul><li>Auth: email/password (bcrypt + JWT), Google OAuth 2.0, admin panel</li><li>OWASP ZAP spider + active scanning via Celery/Redis; findings persisted with CVE/CVSS enrichment (candidate matches, clearly labelled)</li><li>PDF/HTML/JSON reports with risk summaries and remediation guidance</li><li>Scheduled/recurring scans (APScheduler), scan comparison/diff</li><li>CertWatch SSL/TLS monitoring integrated (bring-your-own-key)</li></ul>
         <h4 style="margin-top:18px">Planned (not yet built)</h4><ul><li>Email/Slack/webhook notifications for scan completion and critical findings</li></ul></div>
       </div>
@@ -687,10 +695,10 @@
 
   <dialog id="dialog-linux" aria-labelledby="dialog-linux-title">
     <div class="dialog-in">
-      <div class="dialog-head"><div><span class="kicker">Operating Systems · Infrastructure</span><h3 id="dialog-linux-title">Linux &amp; Systems — where the work runs</h3><p class="role">Practical Linux environment experience</p></div>
+      <div class="dialog-head"><div><span class="kicker">Operating Systems · Infrastructure</span><h3 id="dialog-linux-title">Linux &amp; Systems: where the work runs</h3><p class="role">Practical Linux environment experience</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close Linux details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
       <div class="dialog-cols" style="margin-top:20px">
-        <div><h4>What I actually do</h4><p>Every project on this page runs in Linux-based environments: Docker Compose stacks with PostgreSQL, Redis and OWASP ZAP sidecars; WSL on my Windows workstation; and Linux VM deployment targets for production-style hosting. Migrations, background workers, test suites and linting all happen from the terminal.</p><p>I’m also building offensive-security fluency in Kali-style lab environments through TechCrush training — understanding the attacker’s toolkit in order to defend better.</p></div>
+        <div><h4>What I actually do</h4><p>Every project on this page runs in Linux-based environments: Docker Compose stacks with PostgreSQL, Redis and OWASP ZAP sidecars; WSL on my Windows workstation; and Linux VM deployment targets for production-style hosting. Migrations, background workers, test suites and linting all happen from the terminal.</p><p>I’m also building offensive-security fluency in Kali-style lab environments through TechCrush training: understanding the attacker’s toolkit in order to defend better.</p></div>
         <div><h4>Evidenced by</h4><ul><li>VulnScope’s five-service Docker stack (api, db, redis, zap, celery_worker)</li><li>CertWatch’s multi-service deployment (api, Celery, scheduler, Redis, Postgres)</li><li>Reproducible workflows: alembic migrations, pytest suites, Ruff checks</li><li>Cloud-VM deployment with reverse-proxy HTTPS guidance in the CertWatch repo</li></ul>
         <h4 style="margin-top:18px">Focus</h4><ul><li>Deeper Linux administration and security hardening as training progresses</li></ul></div>
       </div>
@@ -701,19 +709,19 @@
 
   <dialog id="dialog-3d" aria-labelledby="dialog-3d-title">
     <div class="dialog-in">
-      <div class="dialog-head"><div><span class="kicker">Creative Technology · Interior Design</span><h3 id="dialog-3d-title">3D Design Technology — Lifemate Furniture</h3><p class="role">3D Design Technologist · Interior design technology</p></div>
+      <div class="dialog-head"><div><span class="kicker">Creative Technology · Interior Design</span><h3 id="dialog-3d-title">3D Design Technology: Lifemate Furniture</h3><p class="role">3D Design Technologist · Interior design technology</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close 3D design details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><img class="main gallery-main contain" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior visualisation" width="1600" height="900" />
+      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main contain" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior visualisation" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="3D design previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/3d-design/club-interior.jpg" data-alt="Club house interior design visualisation"><img src="assets/projects/3d-design/club-interior.jpg" alt="" loading="lazy" /></button>
-          <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-1.jpg" data-alt="Club house design view one"><img src="assets/projects/3d-design/clubhouse-1.jpg" alt="" loading="lazy" /></button>
-          <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-2.jpg" data-alt="Club house design view two"><img src="assets/projects/3d-design/clubhouse-2.jpg" alt="" loading="lazy" /></button>
-          <button class="thumb" type="button" data-full="assets/projects/3d-design/floor-plan.jpg" data-alt="Floor plan drawing"><img src="assets/projects/3d-design/floor-plan.jpg" alt="" loading="lazy" /></button>
+          <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-1.jpg" data-fit="contain" data-alt="Club house design view one"><img src="assets/projects/3d-design/clubhouse-1.jpg" alt="" loading="lazy" /></button>
+          <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-2.jpg" data-fit="contain" data-alt="Club house design view two"><img src="assets/projects/3d-design/clubhouse-2.jpg" alt="" loading="lazy" /></button>
+          <button class="thumb" type="button" data-full="assets/projects/3d-design/floor-plan.jpg" data-fit="contain" data-alt="Floor plan drawing"><img src="assets/projects/3d-design/floor-plan.jpg" alt="" loading="lazy" /></button>
         </div></div>
       <div class="dialog-cols">
-        <div><h4>What it is</h4><p>Professional interior design technology at Lifemate Furniture: production CAD drawings, custom furniture and wardrobe/kitchen designs, and visualised interiors for real client projects — including the club house work pictured here.</p><p>This is where my systems thinking started: a space is a system of constraints, flows and users. Designing how it functions intelligently taught me to design software the same way.</p></div>
+        <div><h4>What it is</h4><p>Professional interior design technology at Lifemate Furniture: production CAD drawings, custom furniture and wardrobe/kitchen designs, and visualised interiors for real client projects: including the club house work pictured here.</p><p>This is where my systems thinking started: a space is a system of constraints, flows and users. Designing how it functions intelligently taught me to design software the same way.</p></div>
         <div><h4>Practice</h4><ul><li>AutoCAD production drawings (console, wardrobe, wall-panel and kitchen work)</li><li>Space planning from floor plan to finished interior</li><li>Interior visualisation for client review and quotation</li></ul>
-        <h4 style="margin-top:18px">Where it heads next</h4><ul><li>Rich 3D virtual environments for games and movies — spaces that support stories and feel alive</li></ul></div>
+        <h4 style="margin-top:18px">Where it heads next</h4><ul><li>Rich 3D virtual environments for games and movies: spaces that support stories and feel alive</li></ul></div>
       </div>
       <div class="chips" style="margin-top:20px"><span class="chip">AutoCAD</span><span class="chip">3D visualisation</span><span class="chip">Blender</span><span class="chip">AiHouse</span><span class="chip">Interior design technology</span><span class="chip">Space planning</span></div>
       <div class="project-actions"><a class="button primary" href="#contact" data-close-dialog-link>Request more samples</a></div>
@@ -732,13 +740,13 @@
       try { prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches; } catch(e){}
       function applyTheme(t){
         root.setAttribute('data-theme', t);
-        document.getElementById('themeIconSun').style.display = t === 'dark' ? '' : 'none';
-        document.getElementById('themeIconMoon').style.display = t === 'dark' ? 'none' : '';
+        document.getElementById('themeIconSun').style.display = t === 'dark' ? '': 'none';
+        document.getElementById('themeIconMoon').style.display = t === 'dark' ? 'none': '';
         try { localStorage.setItem('portfolio-theme', t); } catch(e){}
       }
-      applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+      applyTheme(saved || (prefersLight ? 'light': 'dark'));
       document.getElementById('themeToggle').addEventListener('click', function(){
-        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light': 'dark');
       });
 
       /* Mobile menu */
@@ -768,9 +776,28 @@
             main.src = btn.getAttribute('data-full');
             var alt = btn.getAttribute('data-alt');
             if (alt) main.alt = alt;
-            main.classList.toggle('contain', /floor-plan|icon-/.test(main.src));
+            main.classList.toggle('contain', btn.getAttribute('data-fit') === 'contain' || /floor-plan|icon-/.test(main.src));
           });
         });
+      });
+
+      /* Stage prev/next arrows cycle the gallery in their frame */
+      document.querySelectorAll('.frame').forEach(function(frame){
+        var thumbs = frame.querySelectorAll('.thumb');
+        if (!thumbs.length) return;
+        function step(dir){
+          var idx = -1;
+          thumbs.forEach(function(b, i){ if (b.getAttribute('aria-current') === 'true') idx = i; });
+          var nextIdx = (idx + dir + thumbs.length) % thumbs.length;
+          thumbs[nextIdx].click();
+          var rm = false;
+          try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+          try { thumbs[nextIdx].scrollIntoView({inline: 'nearest', block: 'nearest', behavior: rm ? 'auto' : 'smooth'}); } catch(e){}
+        }
+        var prevBtn = frame.querySelector('.stage-btn.prev');
+        var nextBtn = frame.querySelector('.stage-btn.next');
+        if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); });
+        if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); });
       });
 
       /* Project dialogs */
@@ -828,8 +855,8 @@
       form.addEventListener('submit', function(e){
         e.preventDefault();
         var fd = new FormData(form);
-        var subject = 'Portfolio enquiry — ' + (fd.get('subject') || 'Hello');
-        var body = 'Hi John,\n\n' + (fd.get('message') || '') + '\n\n— ' + (fd.get('name') || '');
+        var subject = 'Portfolio enquiry: ' + (fd.get('subject') || 'Hello');
+        var body = 'Hi John,\n\n' + (fd.get('message') || '') + '\n\n: ' + (fd.get('name') || '');
         window.location.href = 'mailto:johneludini@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
     })();
