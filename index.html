@@ -128,7 +128,7 @@
 
     /* Projects */
     .projects{background:linear-gradient(180deg,transparent,rgba(37,99,235,.06) 30%,transparent)}
-    .project{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;padding:54px 0;border-bottom:1px solid var(--line)}
+    .project{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:center;padding:54px 0;border-bottom:1px solid var(--line)}
     .project:last-child{border-bottom:0}
     .project.reverse .project-visual{order:2}
     .project.reverse .project-copy{order:1}
@@ -136,9 +136,9 @@
     .frame-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.06em}
     .dot{width:10px;height:10px;border-radius:50%}
     .frame-bar span{margin-left:8px;text-transform:uppercase}
-    .frame img.main{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;background:#0b1a2e}
+    .frame img.main{width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
-    .stage{position:relative;background:#0b1a2e}
+    .stage,.project-image-wrapper{position:relative;background:#0d1117;width:100%;aspect-ratio:16/9;overflow:hidden}
     .stage-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(150,220,255,.35);background:rgba(5,11,20,.62);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s ease,border-color .2s ease}
     .stage-btn:hover{border-color:var(--mint)}
     .stage-btn svg{width:19px;height:19px}
@@ -147,7 +147,7 @@
     .frame:hover .stage-btn,.frame:focus-within .stage-btn{opacity:1}
     @media(hover:none){.stage-btn{opacity:.92}}
     .thumbs{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
-    .thumb{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;flex:0 0 134px;height:75px;opacity:.65;transition:all .2s;scroll-snap-align:start}
+    .thumb{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;flex:0 0 134px;aspect-ratio:16/9;opacity:.65;transition:all .2s;scroll-snap-align:start}
     .thumb img{width:100%;height:100%;object-fit:cover}
     .thumb:hover{opacity:1}
     .thumb[aria-current="true"]{border-color:var(--mint);opacity:1}
@@ -219,7 +219,7 @@
     .dialog-head h3{font-size:1.9rem;margin:8px 0 4px;letter-spacing:-.035em}
     .dialog-close{flex:none}
     .dialog-gallery{margin:20px 0}
-    .dialog-gallery img.main{width:100%;max-height:52vh;object-fit:contain;background:#081426;border:1px solid var(--line);border-radius:16px}
+    .dialog-gallery img.main{width:100%;height:100%;object-fit:contain;background:#0d1117}
     .dialog-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
     .dialog-cols h4{margin:0 0 10px;font-size:.98rem}
     .dialog-cols ul{margin:0;padding-left:19px;color:var(--muted)}
@@ -249,7 +249,7 @@
       .portrait-tag{left:16px;right:16px;bottom:16px}
       .stat{min-width:calc(50% - 7px)}
       .actions .button{flex:1 1 100%}
-      .thumb{flex-basis:104px;height:59px}
+      .thumb{flex-basis:104px}
       .dialog-in{padding:22px}
       form{padding:22px}
     }
@@ -370,7 +370,7 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>ORBITIQ · Dashboard</span></div>
-              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ intelligent market command centre dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ intelligent market command centre dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="ORBITIQ image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/orbitiq/dashboard.jpg" data-alt="ORBITIQ intelligent market command centre dashboard"><img src="assets/projects/orbitiq/dashboard.jpg" alt="" loading="lazy" /></button>
                 <button class="thumb" type="button" data-full="assets/projects/orbitiq/login.jpg" data-alt="ORBITIQ sign-in screen"><img src="assets/projects/orbitiq/login.jpg" alt="" loading="lazy" /></button>
@@ -397,7 +397,7 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>CertWatch · Monitoring dashboard</span></div>
-              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch SSL/TLS certificate monitoring dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch SSL/TLS certificate monitoring dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="CertWatch image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/certwatch/dashboard.jpg" data-alt="CertWatch SSL/TLS certificate monitoring dashboard"><img src="assets/projects/certwatch/dashboard.jpg" alt="" loading="lazy" /></button>
                 <button class="thumb" type="button" data-full="assets/projects/certwatch/landing.jpg" data-alt="CertWatch landing page"><img src="assets/projects/certwatch/landing.jpg" alt="" loading="lazy" /></button>
@@ -424,7 +424,7 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>VulnScope · Security dashboard</span></div>
-              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope web vulnerability assessment dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope web vulnerability assessment dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="VulnScope image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/vulnscope/dashboard.jpg" data-alt="VulnScope web vulnerability assessment dashboard"><img src="assets/projects/vulnscope/dashboard.jpg" alt="" loading="lazy" /></button>
                 <button class="thumb" type="button" data-full="assets/projects/vulnscope/login.jpg" data-alt="VulnScope sign-in screen"><img src="assets/projects/vulnscope/login.jpg" alt="" loading="lazy" /></button>
@@ -480,7 +480,7 @@
           <div class="project-visual">
             <div class="frame">
               <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>3D Design · Club house project</span></div>
-              <div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior design visualisation" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior design visualisation" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
               <div class="thumbs" role="group" aria-label="3D design image previews">
                 <button class="thumb" type="button" aria-current="true" data-full="assets/projects/3d-design/club-interior.jpg" data-alt="Club house interior design visualisation"><img src="assets/projects/3d-design/club-interior.jpg" alt="" loading="lazy" /></button>
                 <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-1.jpg" data-fit="contain" data-alt="Club house design view one"><img src="assets/projects/3d-design/clubhouse-1.jpg" alt="" loading="lazy" /></button>
@@ -637,7 +637,7 @@
     <div class="dialog-in">
       <div class="dialog-head"><div><span class="kicker">Financial Technology</span><h3 id="dialog-orbitiq-title">ORBITIQ: Intelligent Market Command Centre</h3><p class="role">Designer &amp; builder · Paper-first trading platform</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close ORBITIQ details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="dialog-gallery frame"><div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="ORBITIQ previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/orbitiq/dashboard.jpg" data-alt="ORBITIQ intelligent market command centre dashboard"><img src="assets/projects/orbitiq/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/orbitiq/login.jpg" data-alt="ORBITIQ sign-in screen"><img src="assets/projects/orbitiq/login.jpg" alt="" loading="lazy" /></button>
@@ -657,7 +657,7 @@
     <div class="dialog-in">
       <div class="dialog-head"><div><span class="kicker">Cybersecurity · SSL/TLS Monitoring</span><h3 id="dialog-certwatch-title">CertWatch: Certificate Monitoring</h3><p class="role">Builder · Proactive SSL/TLS expiry monitoring</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close CertWatch details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="dialog-gallery frame"><div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="CertWatch previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/certwatch/dashboard.jpg" data-alt="CertWatch monitoring dashboard"><img src="assets/projects/certwatch/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/certwatch/landing.jpg" data-alt="CertWatch landing page"><img src="assets/projects/certwatch/landing.jpg" alt="" loading="lazy" /></button>
@@ -677,7 +677,7 @@
     <div class="dialog-in">
       <div class="dialog-head"><div><span class="kicker">Cybersecurity · Vulnerability Assessment</span><h3 id="dialog-vulnscope-title">VulnScope: Security Assessment Platform</h3><p class="role">Team Lead · Capstone project</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close VulnScope details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="dialog-gallery frame"><div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="VulnScope previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/vulnscope/dashboard.jpg" data-alt="VulnScope security dashboard"><img src="assets/projects/vulnscope/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/vulnscope/login.jpg" data-alt="VulnScope sign-in screen"><img src="assets/projects/vulnscope/login.jpg" alt="" loading="lazy" /></button>
@@ -711,7 +711,7 @@
     <div class="dialog-in">
       <div class="dialog-head"><div><span class="kicker">Creative Technology · Interior Design</span><h3 id="dialog-3d-title">3D Design Technology: Lifemate Furniture</h3><p class="role">3D Design Technologist · Interior design technology</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close 3D design details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-      <div class="dialog-gallery frame"><div class="stage"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main contain" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior visualisation" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="dialog-gallery frame"><div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main contain" src="assets/projects/3d-design/club-interior.jpg" alt="Club house interior visualisation" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="3D design previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/3d-design/club-interior.jpg" data-alt="Club house interior design visualisation"><img src="assets/projects/3d-design/club-interior.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/3d-design/clubhouse-1.jpg" data-fit="contain" data-alt="Club house design view one"><img src="assets/projects/3d-design/clubhouse-1.jpg" alt="" loading="lazy" /></button>
