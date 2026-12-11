@@ -777,15 +777,17 @@
             var alt = btn.getAttribute('data-alt');
             if (alt) main.alt = alt;
             main.classList.toggle('contain', btn.getAttribute('data-fit') === 'contain' || /floor-plan|icon-/.test(main.src));
+            var applyFit = function(){ if (main.naturalWidth) main.classList.toggle('contain', (main.naturalWidth / Math.max(main.naturalHeight, 1)) < 1.6); };
+            if (main.complete && main.naturalWidth) applyFit(); else main.addEventListener('load', applyFit, {once: true});
           });
         });
       });
 
       /* Stage prev/next arrows cycle the gallery in their frame */
       document.querySelectorAll('.frame').forEach(function(frame){
-        var thumbs = frame.querySelectorAll('.thumb');
-        if (!thumbs.length) return;
         function step(dir){
+          var thumbs = frame.querySelectorAll('.thumb');
+          if (!thumbs.length) return;
           var idx = -1;
           thumbs.forEach(function(b, i){ if (b.getAttribute('aria-current') === 'true') idx = i; });
           var nextIdx = (idx + dir + thumbs.length) % thumbs.length;
@@ -799,6 +801,53 @@
         if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); });
         if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); });
       });
+
+      /* 3D gallery: built from gallery.json, which is generated from the
+         image files in assets/projects/3d-design/ (see
+         scripts/generate_3d_gallery.py). Falls back to the thumbnails
+         already in the HTML if the manifest cannot be loaded. */
+      function buildGallery(frame, items){
+        var main = frame.querySelector('.gallery-main');
+        var box = frame.querySelector('.thumbs');
+        if (!main || !box || !items.length) return;
+        box.innerHTML = '';
+        items.forEach(function(it, i){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'thumb';
+          b.setAttribute('data-full', it.src);
+          b.setAttribute('data-alt', it.alt || '3D interior design visualisation');
+          if (i === 0) b.setAttribute('aria-current', 'true');
+          var im = document.createElement('img');
+          im.src = it.src; im.alt = ''; im.loading = 'lazy';
+          b.appendChild(im);
+          b.addEventListener('click', function(){
+            box.querySelectorAll('.thumb').forEach(function(x){ x.removeAttribute('aria-current'); });
+            b.setAttribute('aria-current', 'true');
+            main.src = it.src;
+            if (it.alt) main.alt = it.alt;
+            var applyFit = function(){ if (main.naturalWidth) main.classList.toggle('contain', (main.naturalWidth / Math.max(main.naturalHeight, 1)) < 1.6); };
+            if (main.complete && main.naturalWidth) applyFit(); else main.addEventListener('load', applyFit, {once: true});
+            try { b.scrollIntoView({inline: 'nearest', block: 'nearest'}); } catch(e){}
+          });
+          box.appendChild(b);
+        });
+        var first = items[0];
+        main.src = first.src;
+        if (first.alt) main.alt = first.alt;
+        var applyFit0 = function(){ if (main.naturalWidth) main.classList.toggle('contain', (main.naturalWidth / Math.max(main.naturalHeight, 1)) < 1.6); };
+        if (main.complete && main.naturalWidth) applyFit0(); else main.addEventListener('load', applyFit0, {once: true});
+      }
+      if (window.fetch) {
+        window.fetch('assets/projects/3d-design/gallery.json').then(function(r){
+          if (!r.ok) throw new Error('gallery.json ' + r.status);
+          return r.json();
+        }).then(function(items){
+          if (!items || !items.length) return;
+          [document.querySelector('#project-3d .frame'), document.querySelector('#dialog-3d .dialog-gallery')].forEach(function(frame){
+            if (frame) buildGallery(frame, items);
+          });
+        }).catch(function(){ /* keep the hardcoded fallback thumbnails */ });
+      }
 
       /* Project dialogs */
       document.querySelectorAll('[data-open-dialog]').forEach(function(btn){

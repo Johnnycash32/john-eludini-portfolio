@@ -27,6 +27,8 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Generate 3D gallery manifest
+        run: python3 scripts/generate_3d_gallery.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
