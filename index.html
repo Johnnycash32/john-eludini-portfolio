@@ -129,6 +129,7 @@
     /* Projects */
     .projects{background:linear-gradient(180deg,transparent,rgba(37,99,235,.06) 30%,transparent)}
     .project{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:center;padding:54px 0;border-bottom:1px solid var(--line)}
+    .project-visual,.project-copy{min-width:0}
     .project:last-child{border-bottom:0}
     .project.reverse .project-visual{order:2}
     .project.reverse .project-copy{order:1}
@@ -146,10 +147,11 @@
     .stage-btn.next{right:12px}
     .frame:hover .stage-btn,.frame:focus-within .stage-btn{opacity:1}
     @media(hover:none){.stage-btn{opacity:.92}}
-    .thumbs{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
-    .thumb{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;flex:0 0 134px;aspect-ratio:16/9;opacity:.65;transition:all .2s;scroll-snap-align:start}
-    .thumb img{width:100%;height:100%;object-fit:cover}
+    .thumbs{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+    .thumb{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;flex:0 0 172px;aspect-ratio:16/9;opacity:.65;transition:all .2s;scroll-snap-align:start}
+    .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
     .thumb:hover{opacity:1}
+    .thumb:hover img{transform:scale(1.06)}
     .thumb[aria-current="true"]{border-color:var(--mint);opacity:1}
     .project-copy .cat{color:var(--blue);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .project-copy h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:10px 0 6px;letter-spacing:-.04em;line-height:1.1}
@@ -161,6 +163,9 @@
     .status-dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);margin-top:7px;flex:none}
     .project-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
     .mini-logo{width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--panel);border:1px solid var(--line);padding:4px}
+    .project-brand{margin-bottom:14px}
+    .project-brand img,.dialog-logo{width:46px;height:46px;object-fit:contain;border-radius:13px;border:1px solid var(--line);background:var(--panel);padding:5px}
+    .dialog-logo{display:block;margin-bottom:12px}
     .terminal{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#04101e;box-shadow:var(--shadow);color:#c9e8ff;font-family:var(--mono);font-size:.86rem}
     [data-theme="light"] .terminal{background:#071426}
     .terminal pre{margin:0;padding:20px 22px;overflow-x:auto;line-height:1.75}
@@ -249,7 +254,7 @@
       .portrait-tag{left:16px;right:16px;bottom:16px}
       .stat{min-width:calc(50% - 7px)}
       .actions .button{flex:1 1 100%}
-      .thumb{flex-basis:104px}
+      .thumb{flex-basis:132px}
       .dialog-in{padding:22px}
       form{padding:22px}
     }
@@ -365,116 +370,6 @@
           <p class="lead">Real products from my machine and my repositories: screenshots captured from the running applications. Open any project for its full story, what is implemented, and what is still on the roadmap.</p>
         </div>
 
-        <!-- ORBITIQ -->
-        <article class="project reveal" id="project-orbitiq">
-          <div class="project-visual">
-            <div class="frame">
-              <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>ORBITIQ · BTCUSDT chart</span></div>
-              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ intelligent market command centre dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-              <div class="thumbs" role="group" aria-label="ORBITIQ image previews">
-                <button class="thumb" type="button" aria-current="true" data-full="assets/projects/orbitiq/dashboard.jpg" data-alt="ORBITIQ intelligent market command centre dashboard"><img src="assets/projects/orbitiq/dashboard.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/orbitiq/trades.jpg" data-alt="ORBITIQ paper trade history and execution state"><img src="assets/projects/orbitiq/trades.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/orbitiq/icon-dark.png" data-alt="ORBITIQ application icon, dark variant"><img src="assets/projects/orbitiq/icon-dark.png" alt="" loading="lazy" /></button>
-              </div>
-            </div>
-          </div>
-          <div class="project-copy">
-            <div class="cat">Financial Technology · Trading Technology</div>
-            <h3>ORBITIQ</h3>
-            <p class="role">Designer &amp; builder: paper-trading platform</p>
-            <p>An intelligent market command centre that coordinates market research, specialist agents, risk analysis and paper-trading workflows in one interface. Six observable agents: evidence, signal, chart, risk, execution and notifications: revolve around one decision pipeline, with every trade simulated and every risk measured.</p>
-            <div class="status-line"><span class="status-dot"></span><span><b>Implemented &amp; running locally.</b> Paper-first by design: live broker routing is intentionally disabled until testnet verification and reconciliation checks pass.</span></div>
-            <div class="chips"><span class="chip">Python</span><span class="chip">REST &amp; WebSocket market data</span><span class="chip">Risk engine</span><span class="chip">Backtesting</span><span class="chip">Bybit / Binance adapters</span><span class="chip">Vanilla JS dashboard</span></div>
-            <div class="project-actions">
-              <button class="button primary" type="button" data-open-dialog="dialog-orbitiq">Explore ORBITIQ</button>
-              <a class="button" href="https://github.com/Johnnycash32/Trading-Bot" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CERTWATCH -->
-        <article class="project reverse reveal" id="project-certwatch">
-          <div class="project-visual">
-            <div class="frame">
-              <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>CertWatch · Monitoring dashboard</span></div>
-              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch SSL/TLS certificate monitoring dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-              <div class="thumbs" role="group" aria-label="CertWatch image previews">
-                <button class="thumb" type="button" aria-current="true" data-full="assets/projects/certwatch/dashboard.jpg" data-alt="CertWatch SSL/TLS certificate monitoring dashboard"><img src="assets/projects/certwatch/dashboard.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/certwatch/landing.jpg" data-alt="CertWatch landing page"><img src="assets/projects/certwatch/landing.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/certwatch/login.jpg" data-alt="CertWatch sign-in screen"><img src="assets/projects/certwatch/login.jpg" alt="" loading="lazy" /></button>
-              </div>
-            </div>
-          </div>
-          <div class="project-copy">
-            <div class="cat">Cybersecurity · SSL/TLS Monitoring</div>
-            <h3>CertWatch</h3>
-            <p class="role">Builder: SSL/TLS certificate monitoring service</p>
-            <p>Expired certificates cause outages and erode trust. CertWatch proactively checks domains’ certificates: issuer, expiry and health: so problems are caught before they take a site down. It ships as a hardened FastAPI service: SSRF and private-IP protections, hashed scoped API keys, quota enforcement and usage tracking, with a server-rendered monitoring UI.</p>
-            <div class="status-line"><span class="status-dot"></span><span><b>Core platform implemented</b>: checker, monitoring dashboard, API keys and Celery workers. Rollout hardening continues per the repository roadmap.</span></div>
-            <div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy · Alembic</span><span class="chip">Celery · Redis</span><span class="chip">Docker</span><span class="chip">Jinja2</span></div>
-            <div class="project-actions">
-              <button class="button primary" type="button" data-open-dialog="dialog-certwatch">Explore CertWatch</button>
-              <a class="button" href="https://github.com/Johnnycash32/CertWatch" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- VULNSCOPE -->
-        <article class="project reveal" id="project-vulnscope">
-          <div class="project-visual">
-            <div class="frame">
-              <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>VulnScope · Security dashboard</span></div>
-              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope web vulnerability assessment dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-              <div class="thumbs" role="group" aria-label="VulnScope image previews">
-                <button class="thumb" type="button" aria-current="true" data-full="assets/projects/vulnscope/dashboard.jpg" data-alt="VulnScope web vulnerability assessment dashboard"><img src="assets/projects/vulnscope/dashboard.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/vulnscope/login.jpg" data-alt="VulnScope sign-in screen"><img src="assets/projects/vulnscope/login.jpg" alt="" loading="lazy" /></button>
-                <button class="thumb" type="button" data-full="assets/projects/vulnscope/logo.png" data-alt="VulnScope logo"><img src="assets/projects/vulnscope/logo.png" alt="" loading="lazy" /></button>
-              </div>
-            </div>
-          </div>
-          <div class="project-copy">
-            <div class="cat">Cybersecurity · Web Vulnerability Assessment</div>
-            <h3>VulnScope</h3>
-            <p class="role">Team Lead: capstone: Automated Web Vulnerability Assessment &amp; Security Recommendation Platform</p>
-            <p>An end-to-end platform that verifies you own a target, scans it with OWASP ZAP, enriches findings with CVE/CVSS data, and turns results into prioritised, exportable reports. I led the team across product direction and UI/UX: from the Chart.js dashboard and severity breakdowns to the ownership-verification flows that make scanning safe and authorised.</p>
-            <div class="status-line"><span class="status-dot"></span><span><b>Implemented:</b> auth, ownership verification, ZAP scanning, reporting, scheduled scans, scan comparison and CertWatch integration. <b>Planned:</b> email/Slack/webhook notifications.</span></div>
-            <div class="chips"><span class="chip">FastAPI</span><span class="chip">OWASP ZAP</span><span class="chip">Celery · Redis</span><span class="chip">PostgreSQL</span><span class="chip">Jinja2 · Chart.js</span><span class="chip">Docker</span><span class="chip">WeasyPrint</span></div>
-            <div class="project-actions">
-              <button class="button primary" type="button" data-open-dialog="dialog-vulnscope">Explore VulnScope</button>
-              <a class="button" href="https://github.com/Johnnycash32/VulnScope" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- LINUX -->
-        <article class="project reverse reveal" id="project-linux">
-          <div class="project-visual">
-            <div class="terminal" role="img" aria-label="Terminal showing the development workflow used for VulnScope and CertWatch: Docker Compose, migrations, the app server, tests and linting">
-              <div class="frame-bar" style="background:rgba(255,255,255,.04)"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>dev-workflow: terminal</span></div>
-              <pre><span class="p">$</span> docker compose up --build
-<span class="c"># api · db · redis · zap · celery_worker</span>
-<span class="p">$</span> alembic upgrade head
-<span class="p">$</span> uvicorn app.main:app --reload
-<span class="o">── VulnScope running ──────────────────</span>
-<span class="p">$</span> pytest
-<span class="p">$</span> ruff check .
-<span class="c"># clean. ship it.</span></pre>
-            </div>
-          </div>
-          <div class="project-copy">
-            <div class="cat">Operating Systems · Computer Engineering</div>
-            <h3>Linux &amp; Systems</h3>
-            <p class="role">Daily driver for building: Linux environments, containers &amp; terminals</p>
-            <p>My projects live on Linux: containerised services (PostgreSQL, Redis, OWASP ZAP) orchestrated with Docker Compose, cloud VM deployment targets, and terminal-driven workflows for migrations, testing and debugging. Comfortable where production actually runs: boring, reliable and inspectable.</p>
-            <div class="status-line"><span class="status-dot"></span><span><b>Practical, evidenced by the stacks above</b>: five-service Docker deployments and reproducible dev environments, from this machine to a Linux VM.</span></div>
-            <div class="chips"><span class="chip">Linux</span><span class="chip">Docker · Compose</span><span class="chip">WSL</span><span class="chip">Terminal workflows</span><span class="chip">Kali Linux (learning)</span><span class="chip">Cloud VM deployment</span></div>
-            <div class="project-actions">
-              <button class="button primary" type="button" data-open-dialog="dialog-linux">Explore Linux &amp; Systems</button>
-              <a class="button" href="https://github.com/Johnnycash32/VulnScope" target="_blank" rel="noopener noreferrer">See it in VulnScope ↗</a>
-            </div>
-          </div>
-        </article>
-
         <!-- 3D -->
         <article class="project reveal" id="project-3d">
           <div class="project-visual">
@@ -502,6 +397,118 @@
             </div>
           </div>
         </article>
+
+        <!-- ORBITIQ -->
+        <article class="project reverse reveal" id="project-orbitiq">
+          <div class="project-visual">
+            <div class="frame">
+              <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>ORBITIQ · BTCUSDT chart</span></div>
+              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ intelligent market command centre dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              <div class="thumbs" role="group" aria-label="ORBITIQ image previews">
+                <button class="thumb" type="button" aria-current="true" data-full="assets/projects/orbitiq/dashboard.jpg" data-alt="ORBITIQ intelligent market command centre dashboard"><img src="assets/projects/orbitiq/dashboard.jpg" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-full="assets/projects/orbitiq/trades.jpg" data-alt="ORBITIQ paper trade history and execution state"><img src="assets/projects/orbitiq/trades.jpg" alt="" loading="lazy" /></button>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="project-brand"><img src="assets/projects/orbitiq/icon-dark.png" alt="ORBITIQ logo" width="46" height="46" /></div>
+            <div class="cat">Financial Technology · Trading Technology</div>
+            <h3>ORBITIQ</h3>
+            <p class="role">Designer &amp; builder: paper-trading platform</p>
+            <p>An intelligent market command centre that coordinates market research, specialist agents, risk analysis and paper-trading workflows in one interface. Six observable agents: evidence, signal, chart, risk, execution and notifications: revolve around one decision pipeline, with every trade simulated and every risk measured.</p>
+            <div class="status-line"><span class="status-dot"></span><span><b>Implemented &amp; running locally.</b> Paper-first by design: live broker routing is intentionally disabled until testnet verification and reconciliation checks pass.</span></div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">REST &amp; WebSocket market data</span><span class="chip">Risk engine</span><span class="chip">Backtesting</span><span class="chip">Bybit / Binance adapters</span><span class="chip">Vanilla JS dashboard</span></div>
+            <div class="project-actions">
+              <button class="button primary" type="button" data-open-dialog="dialog-orbitiq">Explore ORBITIQ</button>
+              <a class="button" href="https://github.com/Johnnycash32/Trading-Bot" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CERTWATCH -->
+        <article class="project reveal" id="project-certwatch">
+          <div class="project-visual">
+            <div class="frame">
+              <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>CertWatch · Monitoring dashboard</span></div>
+              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/certwatch/dashboard.jpg" alt="CertWatch SSL/TLS certificate monitoring dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              <div class="thumbs" role="group" aria-label="CertWatch image previews">
+                <button class="thumb" type="button" aria-current="true" data-full="assets/projects/certwatch/dashboard.jpg" data-alt="CertWatch SSL/TLS certificate monitoring dashboard"><img src="assets/projects/certwatch/dashboard.jpg" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-full="assets/projects/certwatch/landing.jpg" data-alt="CertWatch landing page"><img src="assets/projects/certwatch/landing.jpg" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-full="assets/projects/certwatch/login.jpg" data-alt="CertWatch sign-in screen"><img src="assets/projects/certwatch/login.jpg" alt="" loading="lazy" /></button>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="cat">Cybersecurity · SSL/TLS Monitoring</div>
+            <h3>CertWatch</h3>
+            <p class="role">Builder: SSL/TLS certificate monitoring service</p>
+            <p>Expired certificates cause outages and erode trust. CertWatch proactively checks domains’ certificates: issuer, expiry and health: so problems are caught before they take a site down. It ships as a hardened FastAPI service: SSRF and private-IP protections, hashed scoped API keys, quota enforcement and usage tracking, with a server-rendered monitoring UI.</p>
+            <div class="status-line"><span class="status-dot"></span><span><b>Core platform implemented</b>: checker, monitoring dashboard, API keys and Celery workers. Rollout hardening continues per the repository roadmap.</span></div>
+            <div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy · Alembic</span><span class="chip">Celery · Redis</span><span class="chip">Docker</span><span class="chip">Jinja2</span></div>
+            <div class="project-actions">
+              <button class="button primary" type="button" data-open-dialog="dialog-certwatch">Explore CertWatch</button>
+              <a class="button" href="https://github.com/Johnnycash32/CertWatch" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- VULNSCOPE -->
+        <article class="project reverse reveal" id="project-vulnscope">
+          <div class="project-visual">
+            <div class="frame">
+              <div class="frame-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>VulnScope · Security dashboard</span></div>
+              <div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope web vulnerability assessment dashboard" width="1600" height="900" loading="lazy" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+              <div class="thumbs" role="group" aria-label="VulnScope image previews">
+                <button class="thumb" type="button" aria-current="true" data-full="assets/projects/vulnscope/dashboard.jpg" data-alt="VulnScope web vulnerability assessment dashboard"><img src="assets/projects/vulnscope/dashboard.jpg" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-full="assets/projects/vulnscope/login.jpg" data-alt="VulnScope sign-in screen"><img src="assets/projects/vulnscope/login.jpg" alt="" loading="lazy" /></button>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="project-brand"><img src="assets/projects/vulnscope/logo.png" alt="VulnScope logo" width="46" height="46" /></div>
+            <div class="cat">Cybersecurity · Web Vulnerability Assessment</div>
+            <h3>VulnScope</h3>
+            <p class="role">Team Lead: capstone: Automated Web Vulnerability Assessment &amp; Security Recommendation Platform</p>
+            <p>An end-to-end platform that verifies you own a target, scans it with OWASP ZAP, enriches findings with CVE/CVSS data, and turns results into prioritised, exportable reports. I led the team across product direction and UI/UX: from the Chart.js dashboard and severity breakdowns to the ownership-verification flows that make scanning safe and authorised.</p>
+            <div class="status-line"><span class="status-dot"></span><span><b>Implemented:</b> auth, ownership verification, ZAP scanning, reporting, scheduled scans, scan comparison and CertWatch integration. <b>Planned:</b> email/Slack/webhook notifications.</span></div>
+            <div class="chips"><span class="chip">FastAPI</span><span class="chip">OWASP ZAP</span><span class="chip">Celery · Redis</span><span class="chip">PostgreSQL</span><span class="chip">Jinja2 · Chart.js</span><span class="chip">Docker</span><span class="chip">WeasyPrint</span></div>
+            <div class="project-actions">
+              <button class="button primary" type="button" data-open-dialog="dialog-vulnscope">Explore VulnScope</button>
+              <a class="button" href="https://github.com/Johnnycash32/VulnScope" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- LINUX -->
+        <article class="project reveal" id="project-linux">
+          <div class="project-visual">
+            <div class="terminal" role="img" aria-label="Terminal showing the development workflow used for VulnScope and CertWatch: Docker Compose, migrations, the app server, tests and linting">
+              <div class="frame-bar" style="background:rgba(255,255,255,.04)"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>dev-workflow: terminal</span></div>
+              <pre><span class="p">$</span> docker compose up --build
+<span class="c"># api · db · redis · zap · celery_worker</span>
+<span class="p">$</span> alembic upgrade head
+<span class="p">$</span> uvicorn app.main:app --reload
+<span class="o">── VulnScope running ──────────────────</span>
+<span class="p">$</span> pytest
+<span class="p">$</span> ruff check .
+<span class="c"># clean. ship it.</span></pre>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="cat">Operating Systems · Computer Engineering</div>
+            <h3>Linux &amp; Systems</h3>
+            <p class="role">Daily driver for building: Linux environments, containers &amp; terminals</p>
+            <p>My projects live on Linux: containerised services (PostgreSQL, Redis, OWASP ZAP) orchestrated with Docker Compose, cloud VM deployment targets, and terminal-driven workflows for migrations, testing and debugging. Comfortable where production actually runs: boring, reliable and inspectable.</p>
+            <div class="status-line"><span class="status-dot"></span><span><b>Practical, evidenced by the stacks above</b>: five-service Docker deployments and reproducible dev environments, from this machine to a Linux VM.</span></div>
+            <div class="chips"><span class="chip">Linux</span><span class="chip">Docker · Compose</span><span class="chip">WSL</span><span class="chip">Terminal workflows</span><span class="chip">Kali Linux (learning)</span><span class="chip">Cloud VM deployment</span></div>
+            <div class="project-actions">
+              <button class="button primary" type="button" data-open-dialog="dialog-linux">Explore Linux &amp; Systems</button>
+              <a class="button" href="https://github.com/Johnnycash32/VulnScope" target="_blank" rel="noopener noreferrer">See it in VulnScope ↗</a>
+            </div>
+          </div>
+        </article>
+
+        
       </div>
     </section>
 
@@ -635,13 +642,12 @@
   <!-- PROJECT DIALOGS -->
   <dialog id="dialog-orbitiq" aria-labelledby="dialog-orbitiq-title">
     <div class="dialog-in">
-      <div class="dialog-head"><div><span class="kicker">Financial Technology</span><h3 id="dialog-orbitiq-title">ORBITIQ: Intelligent Market Command Centre</h3><p class="role">Designer &amp; builder · Paper-first trading platform</p></div>
+      <div class="dialog-head"><div><img class="dialog-logo" src="assets/projects/orbitiq/icon-dark.png" alt="ORBITIQ logo" width="46" height="46" /><span class="kicker">Financial Technology</span><h3 id="dialog-orbitiq-title">ORBITIQ: Intelligent Market Command Centre</h3><p class="role">Designer &amp; builder · Paper-first trading platform</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close ORBITIQ details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
       <div class="dialog-gallery frame"><div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/orbitiq/dashboard.jpg" alt="ORBITIQ dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="ORBITIQ previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/orbitiq/dashboard.jpg" data-alt="ORBITIQ intelligent market command centre dashboard"><img src="assets/projects/orbitiq/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/orbitiq/trades.jpg" data-alt="ORBITIQ paper trade history and execution state"><img src="assets/projects/orbitiq/trades.jpg" alt="" loading="lazy" /></button>
-          <button class="thumb" type="button" data-full="assets/projects/orbitiq/icon-dark.png" data-alt="ORBITIQ application icon"><img src="assets/projects/orbitiq/icon-dark.png" alt="" loading="lazy" /></button>
         </div></div>
       <div class="dialog-cols">
         <div><h4>What it is</h4><p>ORBITIQ gives traders a single interface to monitor markets, evaluate risk and simulate strategies without risking real capital. Every trade is paper. Every decision is evidence-based. Every risk is measured.</p><p>Six specialist agents: Raccoon (evidence), Eagle (signal), Hawk (chart structure), Lion (risk limits), Cheetah (paper execution) and Hare (notifications): make each decision observable and explainable.</p></div>
@@ -675,13 +681,12 @@
 
   <dialog id="dialog-vulnscope" aria-labelledby="dialog-vulnscope-title">
     <div class="dialog-in">
-      <div class="dialog-head"><div><span class="kicker">Cybersecurity · Vulnerability Assessment</span><h3 id="dialog-vulnscope-title">VulnScope: Security Assessment Platform</h3><p class="role">Team Lead · Capstone project</p></div>
+      <div class="dialog-head"><div><img class="dialog-logo" src="assets/projects/vulnscope/logo.png" alt="VulnScope logo" width="46" height="46" /><span class="kicker">Cybersecurity · Vulnerability Assessment</span><h3 id="dialog-vulnscope-title">VulnScope: Security Assessment Platform</h3><p class="role">Team Lead · Capstone project</p></div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close VulnScope details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
       <div class="dialog-gallery frame"><div class="stage project-image-wrapper"><button class="stage-btn prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><img class="main gallery-main" src="assets/projects/vulnscope/dashboard.jpg" alt="VulnScope dashboard" width="1600" height="900" /><button class="stage-btn next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="thumbs" role="group" aria-label="VulnScope previews">
           <button class="thumb" type="button" aria-current="true" data-full="assets/projects/vulnscope/dashboard.jpg" data-alt="VulnScope security dashboard"><img src="assets/projects/vulnscope/dashboard.jpg" alt="" loading="lazy" /></button>
           <button class="thumb" type="button" data-full="assets/projects/vulnscope/login.jpg" data-alt="VulnScope sign-in screen"><img src="assets/projects/vulnscope/login.jpg" alt="" loading="lazy" /></button>
-          <button class="thumb" type="button" data-full="assets/projects/vulnscope/logo.png" data-alt="VulnScope logo"><img src="assets/projects/vulnscope/logo.png" alt="" loading="lazy" /></button>
         </div></div>
       <div class="dialog-cols">
         <div><h4>What it is</h4><p>VulnScope is an automated web vulnerability assessment and security recommendation platform: my team’s capstone, developed under my leadership. Before any scan runs, users must prove they own the target (token file, DNS TXT record, or HTML meta tag), with SSRF guards on every outbound fetch.</p><p>As team lead I drove product direction and UI/UX: the dashboard’s severity breakdowns, donut chart and trend sparklines, scan history and detail views, and report exports people can hand to stakeholders.</p></div>
@@ -905,7 +910,7 @@
         e.preventDefault();
         var fd = new FormData(form);
         var subject = 'Portfolio enquiry: ' + (fd.get('subject') || 'Hello');
-        var body = 'Hi John,\n\n' + (fd.get('message') || '') + '\n\n: ' + (fd.get('name') || '');
+        var body = 'Hi John,\n\n' + (fd.get('message') || '') + '\n\nFrom: ' + (fd.get('name') || '');
         window.location.href = 'mailto:johneludini@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
     })();
