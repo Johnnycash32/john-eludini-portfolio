@@ -10,7 +10,7 @@
     :root{
       --bg:#050b14; --bg2:#081426; --panel:rgba(255,255,255,.045); --panel-solid:#0b1a2e;
       --ink:#eef6ff; --muted:#9fb3c8; --line:rgba(150,220,255,.14);
-      --blue:#38bdf8; --blue2:#2563eb; --mint:#34d399; --mint2:#6ee7b7;
+      --blue:#38bdf8; --blue2:#2563eb; --mint:#34d399; --mint2:#6ee7b7; --snow:#f8fafc;
       --grad:linear-gradient(92deg,var(--blue),var(--mint));
       --grid-line:rgba(125,200,255,.07); --header-bg:rgba(5,11,20,.78);
       --shadow:0 24px 60px rgba(0,0,0,.45); --radius:20px;
@@ -20,7 +20,7 @@
     [data-theme="light"]{
       --bg:#f2f7fa; --bg2:#ffffff; --panel:rgba(255,255,255,.75); --panel-solid:#ffffff;
       --ink:#0d2233; --muted:#4d6579; --line:rgba(23,90,130,.16);
-      --grid-line:rgba(23,90,130,.08); --header-bg:rgba(242,247,250,.85);
+      --grid-line:rgba(23,90,130,.08); --header-bg:rgba(242,247,250,.85); --snow:#7dd3fc;
       --shadow:0 24px 60px rgba(13,60,90,.16);
     }
     *{box-sizing:border-box}
@@ -138,6 +138,15 @@
     .frame-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.06em}
     .dot{width:10px;height:10px;border-radius:50%}
     .frame-bar span{margin-left:8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* Snow caps on coloured buttons and preview tabs, plus canvas snowfall */
+    #snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+    .button.primary{position:relative}
+    .button.primary::before{content:"";position:absolute;top:-8px;left:8%;right:8%;height:17px;background:var(--snow);border-radius:999px 999px 45% 45%/100% 100% 40% 40%;box-shadow:22px 4px 0 -3px var(--snow),-26px 5px 0 -4px var(--snow),54px 2px 0 -6px var(--snow);z-index:1;pointer-events:none}
+    .button.primary::after{content:"";position:absolute;top:-5px;right:12%;width:24px;height:25px;background:var(--snow);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;z-index:2;pointer-events:none}
+    .frame-bar{position:relative;padding-top:21px}
+    .frame-bar::before{content:"";position:absolute;top:-4px;left:5%;right:5%;height:15px;background:var(--snow);border-radius:999px 999px 45% 45%/100% 100% 40% 40%;box-shadow:26px 3px 0 -3px var(--snow),-30px 4px 0 -4px var(--snow),70px 2px 0 -6px var(--snow);z-index:2;pointer-events:none}
+    .frame-bar::after{content:"";position:absolute;top:-2px;right:9%;width:22px;height:23px;background:var(--snow);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;z-index:2;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){.button.primary::before,.button.primary::after,.frame-bar::before,.frame-bar::after{display:none}}
     .frame img.main{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
     .stage,.project-image-wrapper{position:relative;background:#0d1117;width:100%;aspect-ratio:16/9;overflow:hidden}
@@ -269,6 +278,7 @@
   </style>
 </head>
 <body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap">
@@ -905,6 +915,79 @@
         }, {rootMargin: '-38% 0px -55% 0px'});
         sections.forEach(function(s){ spy.observe(s); });
       }
+
+      /* Snowfall: canvas dots + 6-arm stars, theme-aware, respects reduced motion */
+      (function(){
+        var canvas = document.getElementById('snow-canvas');
+        if (!canvas || !canvas.getContext) return;
+        var reduced = false;
+        try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+        if (reduced) return;
+        var ctx = canvas.getContext('2d');
+        var flakes = [];
+        function resize(){
+          var dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function createFlake(){
+          var isStar = Math.random() > 0.65;
+          return {
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: isStar ? Math.random() * 2 + 2.5 : Math.random() * 3 + 1,
+            speedY: Math.random() * 0.7 + 0.3,
+            drift: Math.random() * Math.PI * 2,
+            driftSpeed: Math.random() * 0.015 + 0.005,
+            sway: Math.random() * 0.8 + 0.3,
+            opacity: Math.random() * 0.55 + 0.25,
+            isStar: isStar
+          };
+        }
+        function drawStar(x, y, r){
+          ctx.beginPath();
+          for (var i = 0; i < 3; i++) {
+            var angle = (Math.PI / 3) * i;
+            ctx.moveTo(x - Math.cos(angle) * r, y - Math.sin(angle) * r);
+            ctx.lineTo(x + Math.cos(angle) * r, y + Math.sin(angle) * r);
+          }
+          ctx.stroke();
+        }
+        function animate(){
+          var w = window.innerWidth, h = window.innerHeight;
+          var light = document.documentElement.getAttribute('data-theme') === 'light';
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = light ? '#7dd3fc' : '#ffffff';
+          ctx.strokeStyle = light ? '#38bdf8' : '#e0f2fe';
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.drift += f.driftSpeed;
+            f.x += Math.sin(f.drift) * f.sway;
+            f.y += f.speedY;
+            if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+            if (f.x > w + 10) f.x = -10;
+            if (f.x < -10) f.x = w + 10;
+            ctx.globalAlpha = f.opacity;
+            if (f.isStar) {
+              ctx.lineWidth = 1.2;
+              ctx.lineCap = 'round';
+              drawStar(f.x, f.y, f.r * 2);
+            } else {
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(animate);
+        }
+        resize();
+        var count = Math.min(70, Math.max(30, Math.floor(window.innerWidth / 22)));
+        for (var i = 0; i < count; i++) flakes.push(createFlake());
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(animate);
+      })();
 
       /* Contact form -> mailto (no backend on a static site) */
       var form = document.getElementById('contactForm');
