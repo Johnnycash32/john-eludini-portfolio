@@ -140,11 +140,12 @@
     .frame-bar span{margin-left:8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     /* Snow caps on coloured buttons and preview tabs, plus canvas snowfall */
     #snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+    #sky-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
     .button.primary{position:relative;padding-top:13px}
-    .button.primary::before{content:"";position:absolute;top:-3px;left:8px;right:8px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath fill='%23f8fafc' d='M4,10 C4,3 18,2 28,5 C42,1 62,2 78,5 C96,1 118,2 136,5 C152,1 174,2 190,5 C196,6 198,8 196,12 C192,15 186,13 182,11 C176,16 166,15 160,11 C152,15 140,15 132,11 C122,15 108,15 98,11 C88,15 74,15 64,11 C54,15 40,15 30,11 C22,15 10,14 4,10 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.55' d='M8,11 C20,14 34,13 46,11 C62,15 82,14 98,11 C116,15 138,14 156,11 C170,15 184,13 194,11 C186,14 176,14 160,13 C140,16 118,16 98,13 C78,16 56,16 36,13 C24,14 14,13 8,11 Z'/%3E%3C/svg%3E") no-repeat center top/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));z-index:2;pointer-events:none}
+    .button.primary::before{content:"";position:absolute;top:-2px;left:8px;right:8px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23f8fafc' d='M3,13 C8,5 26,3 44,6 C64,1 90,2 112,6 C134,2 160,3 178,7 C192,10 197,13 193,17 C185,21 170,20 161,16 C152,21 136,21 126,16 C116,21 100,21 90,16 C80,21 64,21 54,16 C44,21 28,20 18,16 C8,18 1,17 3,13 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.5' d='M12,17 C34,21 58,20 80,17 C102,21 126,21 148,17 C164,20 182,19 190,17 C176,22 154,23 132,20 C108,24 84,23 60,20 C40,23 22,21 12,17 Z'/%3E%3C/svg%3E") no-repeat center top/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));z-index:2;pointer-events:none}
     .frame-bar{position:relative;padding-top:16px}
-    .frame-bar::before{content:"";position:absolute;top:-2px;left:10px;right:10px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath fill='%23f8fafc' d='M4,10 C4,3 18,2 28,5 C42,1 62,2 78,5 C96,1 118,2 136,5 C152,1 174,2 190,5 C196,6 198,8 196,12 C192,15 186,13 182,11 C176,16 166,15 160,11 C152,15 140,15 132,11 C122,15 108,15 98,11 C88,15 74,15 64,11 C54,15 40,15 30,11 C22,15 10,14 4,10 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.55' d='M8,11 C20,14 34,13 46,11 C62,15 82,14 98,11 C116,15 138,14 156,11 C170,15 184,13 194,11 C186,14 176,14 160,13 C140,16 118,16 98,13 C78,16 56,16 36,13 C24,14 14,13 8,11 Z'/%3E%3C/svg%3E") no-repeat center top/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));z-index:2;pointer-events:none}
-    [data-theme="light"] .frame-bar::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath fill='%237dd3fc' d='M4,10 C4,3 18,2 28,5 C42,1 62,2 78,5 C96,1 118,2 136,5 C152,1 174,2 190,5 C196,6 198,8 196,12 C192,15 186,13 182,11 C176,16 166,15 160,11 C152,15 140,15 132,11 C122,15 108,15 98,11 C88,15 74,15 64,11 C54,15 40,15 30,11 C22,15 10,14 4,10 Z'/%3E%3Cpath fill='%23ffffff' opacity='.5' d='M8,11 C20,14 34,13 46,11 C62,15 82,14 98,11 C116,15 138,14 156,11 C170,15 184,13 194,11 C186,14 176,14 160,13 C140,16 118,16 98,13 C78,16 56,16 36,13 C24,14 14,13 8,11 Z'/%3E%3C/svg%3E")}
+    .frame-bar::before{content:"";position:absolute;top:-1px;left:10px;right:10px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23f8fafc' d='M3,13 C8,5 26,3 44,6 C64,1 90,2 112,6 C134,2 160,3 178,7 C192,10 197,13 193,17 C185,21 170,20 161,16 C152,21 136,21 126,16 C116,21 100,21 90,16 C80,21 64,21 54,16 C44,21 28,20 18,16 C8,18 1,17 3,13 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.5' d='M12,17 C34,21 58,20 80,17 C102,21 126,21 148,17 C164,20 182,19 190,17 C176,22 154,23 132,20 C108,24 84,23 60,20 C40,23 22,21 12,17 Z'/%3E%3C/svg%3E") no-repeat center top/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));z-index:2;pointer-events:none}
+    [data-theme="light"] .frame-bar::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%237dd3fc' d='M3,13 C8,5 26,3 44,6 C64,1 90,2 112,6 C134,2 160,3 178,7 C192,10 197,13 193,17 C185,21 170,20 161,16 C152,21 136,21 126,16 C116,21 100,21 90,16 C80,21 64,21 54,16 C44,21 28,20 18,16 C8,18 1,17 3,13 Z'/%3E%3Cpath fill='%23ffffff' opacity='.55' d='M12,17 C34,21 58,20 80,17 C102,21 126,21 148,17 C164,20 182,19 190,17 C176,22 154,23 132,20 C108,24 84,23 60,20 C40,23 22,21 12,17 Z'/%3E%3C/svg%3E")}
     @media(prefers-reduced-motion:reduce){.button.primary::before,.frame-bar::before{display:none}}
     .frame img.main{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
@@ -277,6 +278,7 @@
   </style>
 </head>
 <body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
   <header>
@@ -922,15 +924,22 @@
         var reduced = false;
         try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
         var ctx = canvas.getContext('2d');
+        var skyCanvas = document.getElementById('sky-canvas');
+        var skyCtx = (skyCanvas && skyCanvas.getContext) ? skyCanvas.getContext('2d') : null;
         var flakes = [];
         var trees = [
           {side: 'left', dx: 28, h: 44, seed: 1},
           {side: 'left', dx: 68, h: 30, seed: 2},
           {side: 'right', dx: 30, h: 38, seed: 3}
         ];
-        var sledge = {active: false, x: 0, y: 0, alpha: 0, dir: -1, t0: 0, dur: 14000, fromX: 0, toX: 0, baseY: 0, nextAt: 0};
-        var snowman = {phase: 'hidden', peek: 0, t0: 0, nextAt: 0};
-        var penguin = {phase: 'hidden', peek: 0, t0: 0, nextAt: 0};
+        var sledges = [];
+        var sledgeNextAt = 0;
+        var sledgeFlip = 1;
+        var walkers = [];
+        var walkerNextAt = 0;
+        var walkerFlip = 1;
+        var walkerTypeIdx = 0;
+        var walkerTypes = ['elf', 'santa', 'penguin'];
         function rand(a, b){ return a + Math.random() * (b - a); }
         function isLight(){ return document.documentElement.getAttribute('data-theme') === 'light'; }
         function resize(){
@@ -938,6 +947,11 @@
           canvas.width = Math.floor(window.innerWidth * dpr);
           canvas.height = Math.floor(window.innerHeight * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (skyCtx) {
+            skyCanvas.width = canvas.width;
+            skyCanvas.height = canvas.height;
+            skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
         }
         function createFlake(){
           var isStar = Math.random() > 0.6;
@@ -1029,79 +1043,158 @@
           ctx.beginPath(); ctx.arc(0, sy, 1.8, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
+        function bankHeight(){
+          return window.innerWidth < 600 ? 26 : 34;
+        }
+        function surfaceY(x){
+          var mound = Math.sin(x * 0.011 + 1.2) * 3.2 + Math.sin(x * 0.023 + 0.5) * 2.0 + Math.sin(x * 0.045) * 1.1;
+          return window.innerHeight - bankHeight() + 6 + mound;
+        }
+        function drawSnowbank(w, h, light, t, advance){
+          var grad = ctx.createLinearGradient(0, h - bankHeight() - 12, 0, h);
+          if (light) {
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.55, '#e0f2fe');
+            grad.addColorStop(1, '#7dd3fc');
+          } else {
+            grad.addColorStop(0, '#f8fafc');
+            grad.addColorStop(0.5, '#e0f2fe');
+            grad.addColorStop(1, '#bae6fd');
+          }
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(-4, surfaceY(0));
+          for (var x = 0; x <= w; x += 18) ctx.lineTo(x, surfaceY(x));
+          ctx.lineTo(w + 4, surfaceY(w));
+          ctx.lineTo(w + 4, h + 4);
+          ctx.lineTo(-4, h + 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = light ? 'rgba(56,189,248,.35)' : 'rgba(125,211,252,.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (var x2 = 0; x2 <= w; x2 += 18) {
+            var yy = surfaceY(x2) + 5;
+            if (x2 === 0) ctx.moveTo(x2, yy); else ctx.lineTo(x2, yy);
+          }
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          for (var i = 0; i < 16; i++) {
+            var sx = (i * 173 + 41) % Math.max(w - 20, 40) + 10;
+            var sy = surfaceY(sx) + 7 + ((i * 7) % 13);
+            ctx.globalAlpha = advance ? (0.45 + 0.4 * (0.5 + 0.5 * Math.sin(t / 700 + i * 1.7))) : 0.75;
+            ctx.beginPath(); ctx.arc(sx, sy, 1.3, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
         function drawTrees(w, h, light, t){
           for (var i = 0; i < trees.length; i++) {
             var tr = trees[i];
             var cx = tr.side === 'left' ? tr.dx : w - tr.dx;
-            drawTree(cx, h + 2, tr.h, light, t, tr.seed);
+            drawTree(cx, surfaceY(cx) + 3, tr.h, light, t, tr.seed);
           }
         }
-        function drawSledge(x, y, dir, light, alpha, t){
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.scale(dir * 0.65, 0.65);
-          ctx.globalAlpha = alpha;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
+        function drawReindeer(g, dx, ph, lead, sil, sil2, light){
+          g.save();
+          g.translate(dx, 0);
+          g.lineCap = 'round';
+          g.lineJoin = 'round';
+          g.strokeStyle = sil; g.lineWidth = 3.2;
+          g.beginPath(); g.moveTo(-12, 5); g.lineTo(-19 - Math.cos(ph) * 5, 14); g.moveTo(-7, 5); g.lineTo(-13 + Math.sin(ph) * 5, 14); g.stroke();
+          g.fillStyle = sil;
+          g.beginPath(); g.moveTo(-17, -4); g.lineTo(-23, 0); g.lineTo(-17, 2); g.closePath(); g.fill();
+          g.beginPath(); g.ellipse(0, -1, 19, 8.5, -0.06, 0, Math.PI * 2); g.fill();
+          g.beginPath();
+          g.moveTo(13, -6); g.lineTo(24, -13); g.lineTo(30, -10); g.lineTo(24, -3); g.lineTo(15, 1);
+          g.closePath(); g.fill();
+          g.beginPath(); g.ellipse(31, -9, 3.6, 2.7, 0, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.moveTo(22, -13); g.lineTo(26, -18); g.lineTo(28, -12); g.closePath(); g.fill();
+          g.strokeStyle = sil2; g.lineWidth = 2.1;
+          g.beginPath();
+          g.moveTo(24, -14); g.quadraticCurveTo(20, -21, 16, -26);
+          g.moveTo(21, -20); g.lineTo(16, -23);
+          g.moveTo(23, -17); g.lineTo(19, -18);
+          g.moveTo(26, -15); g.quadraticCurveTo(27, -22, 30, -27);
+          g.moveTo(28, -21); g.lineTo(32, -23);
+          g.stroke();
+          g.fillStyle = light ? '#f8fafc' : '#0f172a';
+          g.beginPath(); g.arc(26, -10, 1.2, 0, Math.PI * 2); g.fill();
+          if (lead) {
+            g.save();
+            g.shadowColor = '#ef4444'; g.shadowBlur = 8; g.fillStyle = '#ef4444';
+            g.beginPath(); g.arc(34, -9, 2.4, 0, Math.PI * 2); g.fill();
+            g.restore();
+          }
+          g.strokeStyle = sil; g.lineWidth = 3.2;
+          g.beginPath(); g.moveTo(12, 4); g.lineTo(20 + Math.sin(ph) * 6, 13); g.moveTo(17, 3); g.lineTo(24 - Math.cos(ph) * 6, 12); g.stroke();
+          g.restore();
+        }
+        function drawSledgeMulti(g, x, y, dir, light, alpha, t){
+          g.save();
+          g.translate(x, y);
+          g.scale(dir * 0.52, 0.52);
+          g.globalAlpha = alpha;
+          g.lineCap = 'round';
+          g.lineJoin = 'round';
           var sil = light ? '#334155' : '#cbd5e1';
           var sil2 = light ? '#1e293b' : '#94a3b8';
           var ph = t / 90;
-          ctx.strokeStyle = sil2; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(-84, 12); ctx.lineTo(-40, 12); ctx.quadraticCurveTo(-28, 12, -28, 2); ctx.stroke();
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(-72, 12); ctx.lineTo(-68, 2); ctx.moveTo(-44, 12); ctx.lineTo(-42, 2); ctx.stroke();
-          ctx.fillStyle = sil;
-          ctx.fillRect(-76, -2, 46, 6);
-          ctx.fillRect(-78, -12, 5, 12);
-          ctx.fillStyle = sil2;
-          ctx.beginPath(); ctx.arc(-64, -8, 8, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(-52, -11, 9, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(-41, -8, 7, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#ef4444';
-          ctx.beginPath(); ctx.arc(-52, -15, 2.4, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath(); ctx.arc(-63, -12, 2, 0, Math.PI * 2); ctx.fill();
-          ctx.save();
-          ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 6; ctx.fillStyle = '#fde68a';
+          // sleigh runner + struts
+          g.strokeStyle = sil2; g.lineWidth = 3;
+          g.beginPath(); g.moveTo(-86, 10); g.lineTo(-38, 10); g.quadraticCurveTo(-26, 10, -26, 1); g.stroke();
+          g.lineWidth = 2;
+          g.beginPath(); g.moveTo(-74, 10); g.lineTo(-70, 1); g.moveTo(-44, 10); g.lineTo(-42, 1); g.stroke();
+          // seat + backrest
+          g.fillStyle = sil;
+          g.fillRect(-78, -2, 48, 6);
+          g.fillRect(-80, -13, 5, 13);
+          // glowing lamps along the sleigh
+          g.save();
+          g.shadowColor = '#fbbf24'; g.shadowBlur = 6; g.fillStyle = '#fde68a';
           var lampX = [-74, -62, -50, -38];
-          for (var i = 0; i < lampX.length; i++) { ctx.beginPath(); ctx.arc(lampX[i], 1, 1.8, 0, Math.PI * 2); ctx.fill(); }
-          ctx.restore();
-          ctx.strokeStyle = sil2; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(2, -2); ctx.moveTo(-28, 4); ctx.lineTo(0, 5); ctx.stroke();
-          ctx.strokeStyle = sil; ctx.lineWidth = 3.4;
-          ctx.beginPath(); ctx.moveTo(6, 5); ctx.lineTo(-4 - Math.cos(ph) * 5, 15); ctx.moveTo(11, 5); ctx.lineTo(3 + Math.sin(ph) * 5, 15); ctx.stroke();
-          ctx.fillStyle = sil;
-          ctx.beginPath(); ctx.ellipse(16, -2, 21, 9, -0.08, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath();
-          ctx.moveTo(28, -8); ctx.lineTo(40, -16); ctx.lineTo(47, -13); ctx.lineTo(40, -4); ctx.lineTo(30, 0);
-          ctx.closePath(); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(49, -11, 4, 3, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(38, -16); ctx.lineTo(42, -21); ctx.lineTo(44, -15); ctx.closePath(); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(-4, -5); ctx.lineTo(-10, -1); ctx.lineTo(-4, 1); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = sil2; ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.moveTo(40, -17); ctx.quadraticCurveTo(37, -24, 33, -30);
-          ctx.moveTo(37, -24); ctx.lineTo(32, -27);
-          ctx.moveTo(39, -20); ctx.lineTo(35, -21);
-          ctx.moveTo(42, -18); ctx.quadraticCurveTo(43, -25, 46, -30);
-          ctx.moveTo(43, -24); ctx.lineTo(48, -26);
-          ctx.stroke();
-          ctx.fillStyle = light ? '#f8fafc' : '#0f172a';
-          ctx.beginPath(); ctx.arc(43, -12, 1.3, 0, Math.PI * 2); ctx.fill();
-          ctx.save();
-          ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 8; ctx.fillStyle = '#ef4444';
-          ctx.beginPath(); ctx.arc(52, -11, 2.4, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-          ctx.strokeStyle = sil; ctx.lineWidth = 3.2;
-          ctx.beginPath(); ctx.moveTo(28, 4); ctx.lineTo(36 + Math.sin(ph) * 6, 14); ctx.moveTo(33, 3); ctx.lineTo(40 - Math.cos(ph) * 6, 13); ctx.stroke();
-          ctx.restore();
-          ctx.globalAlpha = 1;
+          for (var i = 0; i < lampX.length; i++) { g.beginPath(); g.arc(lampX[i], 1, 1.8, 0, Math.PI * 2); g.fill(); }
+          g.restore();
+          // toy sacks + gifts
+          g.fillStyle = sil2;
+          g.beginPath(); g.arc(-48, -8, 7, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(-40, -6, 5.5, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#dc2626';
+          g.fillRect(-58, -13, 6, 6);
+          g.fillStyle = '#fbbf24';
+          g.beginPath(); g.arc(-47, -12, 2, 0, Math.PI * 2); g.fill();
+          // Santa seated in the sleigh, holding the reins
+          g.fillStyle = '#b91c1c';
+          g.beginPath(); g.ellipse(-66, -8, 7, 8, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#fcd9b8';
+          g.beginPath(); g.arc(-66, -19, 4.2, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#f8fafc';
+          g.beginPath(); g.ellipse(-64, -16.5, 3.4, 3.8, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#dc2626';
+          g.beginPath(); g.moveTo(-71, -22); g.lineTo(-61, -22); g.lineTo(-59, -29); g.closePath(); g.fill();
+          g.fillStyle = '#ffffff';
+          g.fillRect(-71, -23, 10, 2.4);
+          g.beginPath(); g.arc(-59, -29, 2, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = '#b91c1c'; g.lineWidth = 2.6;
+          g.beginPath(); g.moveTo(-62, -10); g.lineTo(-48, -6); g.stroke();
+          // harness lines to each reindeer
+          g.strokeStyle = sil2; g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(-28, 2); g.lineTo(14, 2);
+          g.moveTo(-28, 3); g.lineTo(56, 2);
+          g.moveTo(-26, 4); g.lineTo(98, 2);
+          g.stroke();
+          // three reindeer in tandem (lead at front, +x)
+          drawReindeer(g, 30, ph + 2.8, false, sil, sil2, light);
+          drawReindeer(g, 72, ph + 1.4, false, sil, sil2, light);
+          drawReindeer(g, 114, ph, true, sil, sil2, light);
+          g.restore();
+          g.globalAlpha = 1;
         }
-        function drawSnowman(cx, h, light, peek, t){
+        function drawSnowmanStatic(cx, baseY, light, t){
           ctx.save();
-          ctx.translate(cx, h + 16 - peek * 26);
-          ctx.rotate(Math.sin(t / 650) * 0.05 * peek);
-          ctx.scale(0.8, 0.8);
+          ctx.translate(cx, baseY + 2);
+          ctx.rotate(Math.sin(t / 900) * 0.02);
+          ctx.scale(0.85, 0.85);
           ctx.lineWidth = 1.4;
           ctx.strokeStyle = light ? 'rgba(56,189,248,.55)' : 'rgba(148,163,184,.4)';
           ctx.fillStyle = '#f8fafc';
@@ -1136,88 +1229,216 @@
           ctx.stroke();
           ctx.restore();
         }
-        function drawPenguin(w, h, light, peek, t){
-          var x = w + 26 - peek * 52;
-          var y = h * 0.74 + Math.sin(t / 520) * 1.5;
+        function drawPenguinWalker(x, baseY, dir, light, t, ph){
+          var bob = Math.abs(Math.sin(t / 160 + ph)) * 1.4;
           ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(Math.sin(t / 800) * 0.05);
-          ctx.scale(0.9, 0.9);
+          ctx.translate(x, baseY - bob);
+          ctx.rotate(Math.sin(t / 160 + ph) * 0.09);
+          ctx.scale(dir * 0.95, 0.95);
           var bodyCol = light ? '#334155' : '#7c8da6';
+          var stepA = Math.sin(t / 160 + ph) * 2;
           ctx.fillStyle = '#f97316';
-          ctx.beginPath(); ctx.ellipse(-5, 15, 3.5, 1.8, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(4, 15, 3.5, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(-5, 15 - Math.max(0, stepA), 3.5, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(4, 15 - Math.max(0, -stepA), 3.5, 1.8, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = bodyCol;
           ctx.beginPath(); ctx.ellipse(0, 0, 11, 15, 0, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(0, -13, 7.5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#f8fafc';
-          ctx.beginPath(); ctx.ellipse(-2, 3, 6.5, 9.5, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(-1, -12.5, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(3, 3, 6.5, 9.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(2, -12.5, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(-6, -19, 13, 3);
           ctx.fillStyle = '#f97316';
-          ctx.beginPath(); ctx.moveTo(-10.5, -12.8); ctx.lineTo(-5.5, -14); ctx.lineTo(-5.5, -11.5); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(10.5, -12.8); ctx.lineTo(5.5, -14); ctx.lineTo(5.5, -11.5); ctx.closePath(); ctx.fill();
           ctx.fillStyle = '#0f172a';
-          ctx.beginPath(); ctx.arc(-2.5, -14, 1.1, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(2.5, -14, 1.1, 0, Math.PI * 2); ctx.fill();
+          ctx.save();
+          ctx.translate(-9, -3);
+          ctx.rotate(0.5 + Math.sin(t / 160 + ph) * 0.3);
+          ctx.fillStyle = bodyCol;
+          ctx.beginPath(); ctx.ellipse(0, 5, 3, 7, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
           ctx.save();
           ctx.translate(9, -3);
-          ctx.rotate(-0.5 + Math.sin(t / 280) * 0.35);
+          ctx.rotate(-0.5 - Math.sin(t / 160 + ph) * 0.3);
           ctx.fillStyle = bodyCol;
           ctx.beginPath(); ctx.ellipse(0, 5, 3, 7, 0, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
           ctx.restore();
         }
-        function updateSledge(now, w, h){
-          if (!sledge.active) {
-            if (now < sledge.nextAt) return;
-            sledge.active = true;
-            sledge.dir = Math.random() < 0.5 ? -1 : 1;
-            sledge.t0 = now;
-            sledge.dur = rand(13000, 16000);
-            sledge.fromX = sledge.dir > 0 ? -130 : w + 130;
-            sledge.toX = sledge.dir > 0 ? w + 130 : -130;
-            sledge.baseY = h * rand(0.14, 0.30);
-          }
-          var p = (now - sledge.t0) / sledge.dur;
-          if (p >= 1) {
-            sledge.active = false;
-            sledge.alpha = 0;
-            sledge.nextAt = now + rand(18000, 28000);
-            return;
-          }
-          sledge.x = sledge.fromX + (sledge.toX - sledge.fromX) * p;
-          sledge.y = sledge.baseY + Math.sin(p * Math.PI * 3) * 14 + Math.sin(now / 280) * 1.6;
-          var fade = Math.min(p / 0.1, (1 - p) / 0.1, 1);
-          sledge.alpha = 0.62 * Math.max(0, Math.min(1, fade));
+        function drawElf(x, baseY, dir, light, t, ph){
+          var bob = Math.abs(Math.sin(t / 130 + ph)) * 2.2;
+          var swing = Math.sin(t / 130 + ph) * 5;
+          ctx.save();
+          ctx.translate(x, baseY - bob);
+          ctx.scale(dir, 1);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(-1, -9); ctx.lineTo(swing, 0); ctx.moveTo(2, -9); ctx.lineTo(-swing, 0); ctx.stroke();
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.arc(swing, 0, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(-swing, 0, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = light ? '#15803d' : '#16a34a';
+          ctx.beginPath();
+          ctx.moveTo(-6, -9); ctx.lineTo(6, -9); ctx.lineTo(4, -20); ctx.lineTo(-4, -20);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(-5, -13, 10, 2);
+          ctx.strokeStyle = light ? '#15803d' : '#16a34a'; ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(-4, -18); ctx.lineTo(-7 + swing * 0.6, -10);
+          ctx.moveTo(4, -18); ctx.lineTo(7 - swing * 0.6, -10);
+          ctx.stroke();
+          ctx.fillStyle = '#b45309';
+          ctx.beginPath(); ctx.arc(-7, -16, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fcd9b8';
+          ctx.beginPath(); ctx.arc(0, -24, 4.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-4.6, -25); ctx.lineTo(-8.5, -27); ctx.lineTo(-4.4, -22.5); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(4.6, -25); ctx.lineTo(8.5, -27); ctx.lineTo(4.4, -22.5); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.moveTo(-5, -27); ctx.quadraticCurveTo(-1, -35, 4, -34); ctx.quadraticCurveTo(7, -33, 6, -29); ctx.lineTo(-5, -27);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-5.5, -28.5, 11, 2.2);
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(6, -31, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(1.5, -24.5, 0.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(1.2, -22.8, 1.8, 0.15 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+          ctx.restore();
         }
-        function updateLurker(st, now, hoverDur, minGap, maxGap){
-          if (st.phase === 'hidden') {
-            st.peek = 0;
-            if (now >= st.nextAt) { st.phase = 'peeking'; st.t0 = now; }
-            return;
+        function drawSantaWalker(x, baseY, dir, light, t, ph){
+          var bob = Math.abs(Math.sin(t / 170 + ph)) * 1.6;
+          var swing = Math.sin(t / 170 + ph) * 5;
+          ctx.save();
+          ctx.translate(x, baseY - bob);
+          ctx.scale(dir, 1);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-2, -10); ctx.lineTo(swing, 0); ctx.moveTo(3, -10); ctx.lineTo(-swing, 0); ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.ellipse(swing, 0, 2.6, 1.6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(-swing, 0, 2.6, 1.6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#92400e';
+          ctx.beginPath(); ctx.arc(-9, -20, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-11, -24); ctx.lineTo(-7, -24); ctx.lineTo(-9, -28); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(-9, -21, 1.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.ellipse(0, -16, 7.5, 8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-5, -19); ctx.lineTo(-8 + swing * 0.5, -11);
+          ctx.moveTo(5, -19); ctx.lineTo(8 - swing * 0.5, -11);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(-8 + swing * 0.5, -10, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(8 - swing * 0.5, -10, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0, -14); ctx.stroke();
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(-7, -13, 14, 2.5);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(-1.5, -13, 3, 2.5);
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath(); ctx.ellipse(0, -23.5, 4.8, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fcd9b8';
+          ctx.beginPath(); ctx.arc(0, -28, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath(); ctx.ellipse(0, -24.8, 4.2, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.moveTo(-5, -31); ctx.quadraticCurveTo(0, -38, 6, -33); ctx.lineTo(5, -30); ctx.lineTo(-5, -30);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-5.5, -31.5, 11, 2.4);
+          ctx.beginPath(); ctx.arc(6, -33, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(-1.8, -28.5, 0.9, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(1.8, -28.5, 0.9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fca5a5';
+          ctx.beginPath(); ctx.arc(0, -26.8, 1.3, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        function drawWalker(wk, light, t){
+          var y = surfaceY(wk.x);
+          if (wk.type === 'elf') drawElf(wk.x, y, wk.dir, light, t, wk.phase);
+          else if (wk.type === 'santa') drawSantaWalker(wk.x, y, wk.dir, light, t, wk.phase);
+          else drawPenguinWalker(wk.x, y, wk.dir, light, t, wk.phase);
+        }
+        function updateSledges(now, w, h){
+          if (now >= sledgeNextAt && sledges.length < 2) {
+            var dir = sledgeFlip;
+            sledgeFlip = -sledgeFlip;
+            sledges.push({
+              dir: dir,
+              t0: now,
+              dur: rand(13000, 16000),
+              fromX: dir > 0 ? -170 : w + 170,
+              toX: dir > 0 ? w + 170 : -170,
+              baseY: h * rand(0.13, 0.28),
+              x: 0, y: 0, alpha: 0
+            });
+            sledgeNextAt = now + rand(6000, 10000);
           }
-          var p = (now - st.t0) / hoverDur;
-          if (p >= 1) {
-            st.phase = 'hidden';
-            st.peek = 0;
-            st.nextAt = now + rand(minGap, maxGap);
-            return;
+          for (var i = sledges.length - 1; i >= 0; i--) {
+            var s = sledges[i];
+            var p = (now - s.t0) / s.dur;
+            if (p >= 1) { sledges.splice(i, 1); continue; }
+            s.x = s.fromX + (s.toX - s.fromX) * p;
+            s.y = s.baseY + Math.sin(p * Math.PI * 3) * 14 + Math.sin(now / 280) * 1.6;
+            var fade = Math.min(p / 0.1, (1 - p) / 0.1, 1);
+            s.alpha = 0.58 * Math.max(0, Math.min(1, fade));
           }
-          st.peek = Math.max(0, Math.min(1, p / 0.18, (1 - p) / 0.18));
+        }
+        function updateWalkers(now, w){
+          if (now >= walkerNextAt && walkers.length < 3) {
+            var dir = walkerFlip;
+            walkerFlip = -walkerFlip;
+            var type = walkerTypes[walkerTypeIdx % walkerTypes.length];
+            walkerTypeIdx++;
+            walkers.push({
+              type: type,
+              dir: dir,
+              t0: now,
+              dur: rand(10000, 15000),
+              fromX: dir > 0 ? -40 : w + 40,
+              toX: dir > 0 ? w + 40 : -40,
+              x: dir > 0 ? -40 : w + 40,
+              phase: rand(0, 6.28)
+            });
+            walkerNextAt = now + rand(4000, 7000);
+          }
+          for (var i = walkers.length - 1; i >= 0; i--) {
+            var wk = walkers[i];
+            var p = (now - wk.t0) / wk.dur;
+            if (p >= 1) { walkers.splice(i, 1); continue; }
+            wk.x = wk.fromX + (wk.toX - wk.fromX) * p;
+          }
         }
         function drawFrame(now, advance){
           var w = window.innerWidth, h = window.innerHeight;
           var light = isLight();
+          // background sky layer: flying sledges behind cards/text
+          if (skyCtx) {
+            skyCtx.clearRect(0, 0, w, h);
+            if (advance) updateSledges(now, w, h);
+            for (var s = 0; s < sledges.length; s++) {
+              drawSledgeMulti(skyCtx, sledges[s].x, sledges[s].y, sledges[s].dir, light, sledges[s].alpha, now);
+            }
+          }
+          // foreground layer: snowfall, snowbank, walkers, trees, snowman
           ctx.clearRect(0, 0, w, h);
           drawFlakes(w, h, light, advance);
-          if (advance) {
-            updateSledge(now, w, h);
-            updateLurker(snowman, now, 6500, 20000, 35000);
-            updateLurker(penguin, now, 7000, 20000, 35000);
-          }
+          drawSnowbank(w, h, light, advance ? now : 0, advance);
+          if (advance) updateWalkers(now, w);
+          for (var i = 0; i < walkers.length; i++) drawWalker(walkers[i], light, now);
           drawTrees(w, h, light, advance ? now : 0);
-          if (sledge.active) drawSledge(sledge.x, sledge.y, sledge.dir, light, sledge.alpha, now);
-          if (snowman.peek > 0) drawSnowman(112, h, light, snowman.peek, now);
-          if (penguin.peek > 0) drawPenguin(w, h, light, penguin.peek, now);
+          drawSnowmanStatic(112, surfaceY(112), light, advance ? now : 1000);
           ctx.globalAlpha = 1;
+          if (skyCtx) skyCtx.globalAlpha = 1;
         }
         function animate(now){
           drawFrame(now, true);
@@ -1227,13 +1448,18 @@
         var count = Math.min(90, Math.max(36, Math.floor(window.innerWidth / 16)));
         for (var i = 0; i < count; i++) flakes.push(createFlake());
         var startAt = performance.now();
-        sledge.nextAt = startAt + rand(9000, 16000);
-        snowman.nextAt = startAt + rand(6000, 12000);
-        penguin.nextAt = startAt + rand(14000, 22000);
+        sledgeNextAt = startAt + rand(3000, 6000);
+        walkerNextAt = startAt + rand(1500, 3500);
         canvas.__festive = {
-          forceSledge: function(){ if (!reduced) sledge.nextAt = 0; },
-          forceLurkers: function(){ if (!reduced) { snowman.nextAt = 0; penguin.nextAt = 0; } },
-          state: function(){ return {sledge: sledge.active, snowman: snowman.phase, penguin: penguin.phase}; }
+          forceSledge: function(){ if (!reduced) sledgeNextAt = 0; },
+          forceWalkers: function(){ if (!reduced) { walkerNextAt = 0; } },
+          state: function(){
+            return {
+              sledges: sledges.length,
+              walkers: walkers.map(function(wk){ return wk.type; }),
+              snowbank: Math.round(bankHeight())
+            };
+          }
         };
         window.addEventListener('resize', function(){
           resize();
