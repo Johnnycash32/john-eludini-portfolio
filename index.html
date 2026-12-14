@@ -131,13 +131,14 @@
     .project{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:center;padding:54px 0;border-bottom:1px solid var(--line)}
     .project-visual,.project-copy{min-width:0}
     .project:last-child{border-bottom:0}
+    .project.reverse{grid-template-columns:1fr 1.5fr}
     .project.reverse .project-visual{order:2}
     .project.reverse .project-copy{order:1}
-    .frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel-solid);box-shadow:var(--shadow)}
+    .frame{width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel-solid);box-shadow:var(--shadow)}
     .frame-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.06em}
     .dot{width:10px;height:10px;border-radius:50%}
-    .frame-bar span{margin-left:8px;text-transform:uppercase}
-    .frame img.main{width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
+    .frame-bar span{margin-left:8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .frame img.main{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
     .stage,.project-image-wrapper{position:relative;background:#0d1117;width:100%;aspect-ratio:16/9;overflow:hidden}
     .stage-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(150,220,255,.35);background:rgba(5,11,20,.62);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s ease,border-color .2s ease}
@@ -166,9 +167,9 @@
     .project-brand{margin-bottom:14px}
     .project-brand img,.dialog-logo{width:46px;height:46px;object-fit:contain;border-radius:13px;border:1px solid var(--line);background:var(--panel);padding:5px}
     .dialog-logo{display:block;margin-bottom:12px}
-    .terminal{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#04101e;box-shadow:var(--shadow);color:#c9e8ff;font-family:var(--mono);font-size:.86rem}
+    .terminal{display:flex;flex-direction:column;width:100%;aspect-ratio:16/9;min-height:288px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#04101e;box-shadow:var(--shadow);color:#c9e8ff;font-family:var(--mono);font-size:.86rem}
     [data-theme="light"] .terminal{background:#071426}
-    .terminal pre{margin:0;padding:20px 22px;overflow-x:auto;line-height:1.75}
+    .terminal pre{flex:1;margin:0;padding:20px 22px;overflow-x:auto;line-height:1.75}
     .terminal .p{color:#6ee7b7}
     .terminal .c{color:#5f7d99}
     .terminal .o{color:#93c5fd}
@@ -241,6 +242,7 @@
       .about-card{position:static}
       .portrait{height:460px}
       .project{grid-template-columns:1fr;gap:30px;padding:44px 0}
+      .project.reverse{grid-template-columns:1fr}
       .project.reverse .project-visual{order:1}
       .project.reverse .project-copy{order:2}
       .skills-grid{grid-template-columns:1fr}
