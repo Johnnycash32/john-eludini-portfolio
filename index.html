@@ -141,11 +141,11 @@
     /* Snow caps on coloured buttons and preview tabs, plus canvas snowfall */
     #snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
     #sky-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-    .button.primary{position:relative;padding-top:13px}
-    .button.primary::before{content:"";position:absolute;top:-2px;left:8px;right:8px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23f8fafc' d='M3,13 C8,5 26,3 44,6 C64,1 90,2 112,6 C134,2 160,3 178,7 C192,10 197,13 193,17 C185,21 170,20 161,16 C152,21 136,21 126,16 C116,21 100,21 90,16 C80,21 64,21 54,16 C44,21 28,20 18,16 C8,18 1,17 3,13 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.5' d='M12,17 C34,21 58,20 80,17 C102,21 126,21 148,17 C164,20 182,19 190,17 C176,22 154,23 132,20 C108,24 84,23 60,20 C40,23 22,21 12,17 Z'/%3E%3C/svg%3E") no-repeat center top/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));z-index:2;pointer-events:none}
-    .frame-bar{position:relative;padding-top:16px}
-    .frame-bar::before{content:"";position:absolute;top:-1px;left:10px;right:10px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23f8fafc' d='M3,13 C8,5 26,3 44,6 C64,1 90,2 112,6 C134,2 160,3 178,7 C192,10 197,13 193,17 C185,21 170,20 161,16 C152,21 136,21 126,16 C116,21 100,21 90,16 C80,21 64,21 54,16 C44,21 28,20 18,16 C8,18 1,17 3,13 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.5' d='M12,17 C34,21 58,20 80,17 C102,21 126,21 148,17 C164,20 182,19 190,17 C176,22 154,23 132,20 C108,24 84,23 60,20 C40,23 22,21 12,17 Z'/%3E%3C/svg%3E") no-repeat center top/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));z-index:2;pointer-events:none}
-    [data-theme="light"] .frame-bar::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%237dd3fc' d='M3,13 C8,5 26,3 44,6 C64,1 90,2 112,6 C134,2 160,3 178,7 C192,10 197,13 193,17 C185,21 170,20 161,16 C152,21 136,21 126,16 C116,21 100,21 90,16 C80,21 64,21 54,16 C44,21 28,20 18,16 C8,18 1,17 3,13 Z'/%3E%3Cpath fill='%23ffffff' opacity='.55' d='M12,17 C34,21 58,20 80,17 C102,21 126,21 148,17 C164,20 182,19 190,17 C176,22 154,23 132,20 C108,24 84,23 60,20 C40,23 22,21 12,17 Z'/%3E%3C/svg%3E")}
+    .button.primary{position:relative;padding-top:14px}
+    .button.primary::before{content:"";position:absolute;top:-7px;left:-5px;right:-5px;height:17px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 28'%3E%3Cpath fill='%23f8fafc' d='M0,20 C2,8 12,2 24,2 C36,2 46,8 48,20 C42,26 34,26 30,21 C26,26 18,26 14,21 C10,25 4,24 0,20 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.55' d='M2,21 C14,26 34,26 46,21 L46,24 C32,28 16,28 2,24 Z'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:left top;background-size:auto 100%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));z-index:2;pointer-events:none}
+    .frame-bar{position:relative;padding-top:18px}
+    .frame-bar::before{content:"";position:absolute;top:-8px;left:-6px;right:-6px;height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 28'%3E%3Cpath fill='%23f8fafc' d='M0,20 C2,8 12,2 24,2 C36,2 46,8 48,20 C42,26 34,26 30,21 C26,26 18,26 14,21 C10,25 4,24 0,20 Z'/%3E%3Cpath fill='%23bae6fd' opacity='.55' d='M2,21 C14,26 34,26 46,21 L46,24 C32,28 16,28 2,24 Z'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:left top;background-size:auto 100%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));z-index:2;pointer-events:none}
+    [data-theme="light"] .frame-bar::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 28'%3E%3Cpath fill='%237dd3fc' d='M0,20 C2,8 12,2 24,2 C36,2 46,8 48,20 C42,26 34,26 30,21 C26,26 18,26 14,21 C10,25 4,24 0,20 Z'/%3E%3Cpath fill='%23ffffff' opacity='.55' d='M2,21 C14,26 34,26 46,21 L46,24 C32,28 16,28 2,24 Z'/%3E%3C/svg%3E")}
     @media(prefers-reduced-motion:reduce){.button.primary::before,.frame-bar::before{display:none}}
     .frame img.main{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
@@ -1230,45 +1230,46 @@
           ctx.restore();
         }
         function drawPenguinWalker(x, baseY, dir, light, t, ph){
-          var bob = Math.abs(Math.sin(t / 160 + ph)) * 1.4;
+          var rock = Math.sin(t / 1100 + ph) * 0.07;
+          var bob = Math.sin(t / 900 + ph) * 1.2;
           ctx.save();
-          ctx.translate(x, baseY - bob);
-          ctx.rotate(Math.sin(t / 160 + ph) * 0.09);
+          ctx.translate(x, baseY - 4 - bob);
+          ctx.rotate(-0.12 + rock);
           ctx.scale(dir * 0.95, 0.95);
           var bodyCol = light ? '#334155' : '#7c8da6';
-          var stepA = Math.sin(t / 160 + ph) * 2;
           ctx.fillStyle = '#f97316';
-          ctx.beginPath(); ctx.ellipse(-5, 15 - Math.max(0, stepA), 3.5, 1.8, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(4, 15 - Math.max(0, -stepA), 3.5, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(6, 14, 3.6, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(-3, 15, 3.4, 1.7, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = bodyCol;
-          ctx.beginPath(); ctx.ellipse(0, 0, 11, 15, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(0, -13, 7.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(0, 0, 12, 13, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(3, -12, 7, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#f8fafc';
-          ctx.beginPath(); ctx.ellipse(3, 3, 6.5, 9.5, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(2, -12.5, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(4, 4, 7, 8.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(4.5, -11.5, 4.6, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#dc2626';
-          ctx.fillRect(-6, -19, 13, 3);
+          ctx.fillRect(-3, -18, 13, 3);
           ctx.fillStyle = '#f97316';
-          ctx.beginPath(); ctx.moveTo(10.5, -12.8); ctx.lineTo(5.5, -14); ctx.lineTo(5.5, -11.5); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(11.5, -11.8); ctx.lineTo(6, -13); ctx.lineTo(6, -10.5); ctx.closePath(); ctx.fill();
           ctx.fillStyle = '#0f172a';
-          ctx.beginPath(); ctx.arc(2.5, -14, 1.1, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(4.5, -13, 1.1, 0, Math.PI * 2); ctx.fill();
           ctx.save();
-          ctx.translate(-9, -3);
-          ctx.rotate(0.5 + Math.sin(t / 160 + ph) * 0.3);
+          ctx.translate(-10, -3);
+          ctx.rotate(0.95 + Math.sin(t / 800 + ph) * 0.08);
           ctx.fillStyle = bodyCol;
           ctx.beginPath(); ctx.ellipse(0, 5, 3, 7, 0, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
           ctx.save();
-          ctx.translate(9, -3);
-          ctx.rotate(-0.5 - Math.sin(t / 160 + ph) * 0.3);
+          ctx.translate(10, -2);
+          ctx.rotate(-0.95 - Math.sin(t / 800 + ph) * 0.08);
           ctx.fillStyle = bodyCol;
           ctx.beginPath(); ctx.ellipse(0, 5, 3, 7, 0, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
           ctx.restore();
         }
-        function drawElf(x, baseY, dir, light, t, ph){
-          var bob = Math.abs(Math.sin(t / 130 + ph)) * 2.2;
-          var swing = Math.sin(t / 130 + ph) * 5;
+        function drawElf(x, baseY, dir, light, t, ph, speed){
+          var cyc = (t / 1000) * (speed / 26) * Math.PI * 2 + ph;
+          var bob = Math.abs(Math.sin(cyc)) * 1.7;
+          var swing = Math.sin(cyc) * 5;
           ctx.save();
           ctx.translate(x, baseY - bob);
           ctx.scale(dir, 1);
@@ -1309,9 +1310,10 @@
           ctx.beginPath(); ctx.arc(1.2, -22.8, 1.8, 0.15 * Math.PI, 0.75 * Math.PI); ctx.stroke();
           ctx.restore();
         }
-        function drawSantaWalker(x, baseY, dir, light, t, ph){
-          var bob = Math.abs(Math.sin(t / 170 + ph)) * 1.6;
-          var swing = Math.sin(t / 170 + ph) * 5;
+        function drawSantaWalker(x, baseY, dir, light, t, ph, speed){
+          var cyc = (t / 1000) * (speed / 30) * Math.PI * 2 + ph;
+          var bob = Math.abs(Math.sin(cyc)) * 1.3;
+          var swing = Math.sin(cyc) * 4.2;
           ctx.save();
           ctx.translate(x, baseY - bob);
           ctx.scale(dir, 1);
@@ -1364,8 +1366,8 @@
         }
         function drawWalker(wk, light, t){
           var y = surfaceY(wk.x);
-          if (wk.type === 'elf') drawElf(wk.x, y, wk.dir, light, t, wk.phase);
-          else if (wk.type === 'santa') drawSantaWalker(wk.x, y, wk.dir, light, t, wk.phase);
+          if (wk.type === 'elf') drawElf(wk.x, y, wk.dir, light, t, wk.phase, wk.speed);
+          else if (wk.type === 'santa') drawSantaWalker(wk.x, y, wk.dir, light, t, wk.phase, wk.speed);
           else drawPenguinWalker(wk.x, y, wk.dir, light, t, wk.phase);
         }
         function updateSledges(now, w, h){
@@ -1393,28 +1395,43 @@
             s.alpha = 0.58 * Math.max(0, Math.min(1, fade));
           }
         }
+        function walkerMax(){
+          return window.innerWidth < 600 ? 3 : 5;
+        }
+        function walkerSpeed(w){
+          var s = Math.min(30, Math.max(18, w / 55));
+          return rand(s * 0.85, s * 1.1);
+        }
         function updateWalkers(now, w){
-          if (now >= walkerNextAt && walkers.length < 3) {
+          if (now >= walkerNextAt && walkers.length < walkerMax()) {
             var dir = walkerFlip;
             walkerFlip = -walkerFlip;
             var type = walkerTypes[walkerTypeIdx % walkerTypes.length];
             walkerTypeIdx++;
-            walkers.push({
-              type: type,
-              dir: dir,
-              t0: now,
-              dur: rand(10000, 15000),
-              fromX: dir > 0 ? -40 : w + 40,
-              toX: dir > 0 ? w + 40 : -40,
-              x: dir > 0 ? -40 : w + 40,
-              phase: rand(0, 6.28)
-            });
+            var count = type === 'elf' ? (Math.random() < 0.5 ? 2 : 3) : 1;
+            var speed = walkerSpeed(w);
+            var dur = ((w + 80) / speed) * 1000;
+            for (var i = 0; i < count; i++) {
+              if (walkers.length >= walkerMax()) break;
+              var shift = dir * i * 24;
+              walkers.push({
+                type: type,
+                dir: dir,
+                t0: now,
+                dur: dur,
+                speed: speed,
+                fromX: (dir > 0 ? -40 : w + 40) - shift,
+                toX: (dir > 0 ? w + 40 : -40) - shift,
+                x: (dir > 0 ? -40 : w + 40) - shift,
+                phase: rand(0, 6.28) + i * 0.9
+              });
+            }
             walkerNextAt = now + rand(4000, 7000);
           }
-          for (var i = walkers.length - 1; i >= 0; i--) {
-            var wk = walkers[i];
+          for (var i2 = walkers.length - 1; i2 >= 0; i2--) {
+            var wk = walkers[i2];
             var p = (now - wk.t0) / wk.dur;
-            if (p >= 1) { walkers.splice(i, 1); continue; }
+            if (p >= 1) { walkers.splice(i2, 1); continue; }
             wk.x = wk.fromX + (wk.toX - wk.fromX) * p;
           }
         }
@@ -1457,6 +1474,8 @@
             return {
               sledges: sledges.length,
               walkers: walkers.map(function(wk){ return wk.type; }),
+              walkerXs: walkers.map(function(wk){ return Math.round(wk.x); }),
+              walkerSpeeds: walkers.map(function(wk){ return Math.round(wk.speed); }),
               snowbank: Math.round(bankHeight())
             };
           }
