@@ -21,3 +21,9 @@ Used as canvas sprites at the existing walker sizes; the original canvas-drawn c
 - `characters/santa-walk.webp` — 'Free Walking Santa Animation' by Ahmed Butt via LottieFiles: https://lottiefiles.com/free-animation/walking-santa-cybr52S3lk (source GIF: https://assets-v2.lottiefiles.com/a/1dcd90c2-1184-11ee-9f31-739121740b14/jc2vqdmTHc.gif)
 - Licence: Lottie Simple License (FL 9.13.21) https://lottiefiles.com/page/license — use/modify/distribute incl. commercial; attribution encouraged (credited in site footer).
 - Processing: white background keyed out, ground-shadow band cropped, resized to 200px height, converted to animated WebP (46 frames).
+
+## Reindeer walk animation (DOM-synced to existing walker)
+
+- `characters/reindeer-walk.webp` — 'Free Reindeer Animation' (walking reindeer) by Bashir Ahmad via LottieFiles: https://lottiefiles.com/free-animation/reindeer-CA4uZlLjCK (source GIF: https://assets-v2.lottiefiles.com/a/3afcb780-95b5-11ee-8e5a-67b9860091ba/eDIdhzBN6d.gif)
+- Licence: Lottie Simple License (FL 9.13.21) https://lottiefiles.com/page/license — use/modify/distribute incl. commercial; attribution encouraged (credited in site footer).
+- Processing: ground-shadow band cropped, resized to 180px height, converted to animated WebP (20 frames). Background was already transparent in the source.
