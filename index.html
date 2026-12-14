@@ -1380,7 +1380,6 @@
           ctx.restore();
         }
         var spriteDefs = {
-          santa: { src: 'assets/seasonal/characters/santa.svg', iw: 520, ih: 520, fx: 0.071, fy: 0.018, fw: 0.841, fh: 0.953, dh: 38 },
           penguin: { src: 'assets/seasonal/characters/penguin.svg', iw: 438, ih: 722, fx: 0.006, fy: 0.007, fw: 0.982, fh: 0.986, dh: 32 }
         };
         var sprites = {};
@@ -1531,8 +1530,6 @@
           ctx.save();
           ctx.translate(x, baseY - bob);
           ctx.scale(dir, 1);
-          ctx.rotate(Math.sin(cyc) * 0.035);
-          if (drawSprite('santa', 0)) { ctx.restore(); return; }
           ctx.lineCap = 'round';
           ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.moveTo(-2, -10); ctx.lineTo(swing, 0); ctx.moveTo(3, -10); ctx.lineTo(-swing, 0); ctx.stroke();
