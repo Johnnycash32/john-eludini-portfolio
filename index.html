@@ -134,7 +134,7 @@
     .project.reverse{grid-template-columns:1fr 1.5fr}
     .project.reverse .project-visual{order:2}
     .project.reverse .project-copy{order:1}
-    .frame{width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel-solid);box-shadow:var(--shadow)}
+    .frame{width:100%;border:1px solid var(--line);border-radius:18px;overflow:visible;background:var(--panel-solid);box-shadow:var(--shadow)}
     .frame-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.06em}
     .dot{width:10px;height:10px;border-radius:50%}
     .frame-bar span{margin-left:8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -151,16 +151,28 @@
     /* Restored snow accumulation: irregular layered snowbanks (defs right after <body>) */
     .snow-capped{position:relative}
     .button.primary{padding-top:14px}
-    .snow-cap{position:absolute;left:-5px;right:-5px;top:0;height:16px;transform:translateY(calc(-100% + 2px));pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(3,20,35,.28))}
+    .snow-cap{position:absolute;left:-5px;right:-5px;top:0;height:16px;opacity:0;--snow-t:translateY(calc(-100% + 2px));transform:var(--snow-t);transform-origin:50% 100%;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(3,20,35,.28))}
     .snow-cap svg{display:block;width:100%;height:100%}
     .snow-cap--wide{height:clamp(22px,3vw,32px)}
-    .frame{padding-top:22px}
-    .frame-bar .snow-cap{left:-2px;right:-2px;top:-22px;margin-left:0;transform:none;height:22px}
+    .frame-bar .snow-cap{left:-2px;right:-2px;top:-22px;margin-left:0;--snow-t:translateY(0);height:22px}
     .terminal .frame-bar{padding-top:22px}
     .terminal .frame-bar .snow-cap{top:0;height:20px}
     .navlinks a{position:relative}
-    .snow-cap--nav{left:0;right:0;top:-8px;height:9px;transform:none;filter:drop-shadow(0 1px 1px rgba(3,20,35,.25))}
+    .snow-cap--nav{left:0;right:0;top:-8px;height:9px;--snow-t:translateY(0);transform:none;filter:drop-shadow(0 1px 1px rgba(3,20,35,.25))}
     .snow-capped:focus-visible .snow-cap,.navlinks a:focus-visible .snow-cap{opacity:.25}
+    @keyframes snowPuff{
+      0%{opacity:0;transform:var(--snow-t) scale(1.22,.45)}
+      55%{opacity:1;transform:var(--snow-t) scale(.95,1.14)}
+      75%{transform:var(--snow-t) scale(1.03,.95)}
+      100%{opacity:1;transform:var(--snow-t) scale(1,1)}
+    }
+    .snow-cap.puffed{animation:snowPuff .65s cubic-bezier(.34,1.4,.64,1) both}
+    .thumbs{border-radius:0 0 17px 17px}
+    #santa-walk{position:fixed;left:0;top:0;height:46px;width:auto;display:none;pointer-events:none;z-index:92;will-change:transform;filter:drop-shadow(0 2px 2px rgba(3,20,35,.25))}
+    @media (prefers-reduced-motion: reduce){
+      .snow-cap{opacity:1!important;animation:none!important}
+      #santa-walk{display:none!important}
+    }
     .frame img.main{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
     .stage,.project-image-wrapper{position:relative;background:#0d1117;width:100%;aspect-ratio:16/9;overflow:hidden}
@@ -290,6 +302,7 @@
       .button,.evo,.skill-card,.contact-card,.stage-btn{transition:none}
     }
   </style>
+  <noscript><style>.snow-cap{opacity:1!important}</style></noscript>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -358,6 +371,7 @@
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <div id="flake-layer" aria-hidden="true"></div>
+  <img id="santa-walk" src="assets/seasonal/characters/santa-walk.webp" alt="" aria-hidden="true" draggable="false">
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap">
@@ -725,7 +739,7 @@
 
   <footer>
     <div class="wrap footer-row">
-      <span>© <span id="year">2026</span> Eludini John Olumide · Design × Technology × Ethical Hacking × 3D Worlds</span>
+      <span>© <span id="year">2026</span> Eludini John Olumide · Santa walk animation by <a href="https://lottiefiles.com/free-animation/walking-santa-cybr52S3lk" target="_blank" rel="noopener noreferrer">Ahmed Butt</a> via LottieFiles · · Design × Technology × Ethical Hacking × 3D Worlds</span>
       <span><a href="https://github.com/Johnnycash32" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/john-eludini-4201a5289/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a class="to-top" href="#home">Back to top ↑</a></span>
     </div>
   </footer>
@@ -1396,6 +1410,25 @@
           ctx.drawImage(im, d.fx * iw, d.fy * ih, d.fw * iw, d.fh * ih, -dw / 2, footY - d.dh, dw, d.dh);
           return true;
         }
+        var santaGif = document.getElementById('santa-walk');
+        var santaGifOk = false, santaGifW = 48, santaGifH = 46;
+        if (santaGif) {
+          santaGif.addEventListener('load', function(){
+            santaGifOk = true;
+            santaGifH = 46;
+            santaGifW = Math.round(46 * santaGif.naturalWidth / Math.max(santaGif.naturalHeight, 1));
+          });
+          santaGif.addEventListener('error', function(){ santaGifOk = false; });
+        }
+        function syncSantaGif(){
+          if (!santaGif) return;
+          var found = null;
+          for (var i = 0; i < walkers.length; i++) if (walkers[i].type === 'santa') { found = walkers[i]; break; }
+          if (!found || !santaGifOk) { santaGif.style.display = 'none'; return; }
+          var y = surfaceY(found.x);
+          santaGif.style.display = 'block';
+          santaGif.style.transform = 'translate3d(' + (found.x - santaGifW / 2).toFixed(1) + 'px,' + (y - santaGifH + 3).toFixed(1) + 'px,0) scaleX(' + found.dir + ')';
+        }
         function drawPenguinWalker(x, baseY, dir, light, t, ph){
           var rock = Math.sin(t / 1100 + ph) * 0.07;
           var bob = Math.sin(t / 900 + ph) * 1.2;
@@ -1530,6 +1563,7 @@
           ctx.save();
           ctx.translate(x, baseY - bob);
           ctx.scale(dir, 1);
+          if (santaGifOk) { ctx.restore(); return; }
           ctx.lineCap = 'round';
           ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.moveTo(-2, -10); ctx.lineTo(swing, 0); ctx.moveTo(3, -10); ctx.lineTo(-swing, 0); ctx.stroke();
@@ -1687,6 +1721,7 @@
           drawSnowbank(w, h, light, advance ? now : 0, advance);
           if (advance) updateWalkers(now, w);
           for (var i = 0; i < walkers.length; i++) drawWalker(walkers[i], light, now);
+          syncSantaGif();
           drawTrees(w, h, light, advance ? now : 0);
           drawSnowmanStatic(112, surfaceY(112), light, advance ? now : 1000);
           ctx.globalAlpha = 1;
@@ -1714,11 +1749,27 @@
               walkerSpeeds: walkers.map(function(wk){ return Math.round(wk.speed); }),
               snowbank: Math.round(bankHeight()),
               sprites: Object.keys(sprites),
+              santaGif: santaGifOk,
               domFlakes: domFlakes.length,
               domFlakeVariants: domFlakes.map(function(f){ return f.el.querySelector('use') ? f.el.querySelector('use').getAttribute('href') : ''; })
             };
           }
         };
+        var snowCaps = document.querySelectorAll('.snow-cap');
+        if ('IntersectionObserver' in window && !reduced) {
+          var snowIO = new IntersectionObserver(function(entries){
+            entries.forEach(function(en, i){
+              if (en.isIntersecting) {
+                en.target.style.animationDelay = (i % 5) * 70 + 'ms';
+                en.target.classList.add('puffed');
+                snowIO.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          snowCaps.forEach(function(el){ snowIO.observe(el); });
+        } else {
+          snowCaps.forEach(function(el){ el.classList.add('puffed'); });
+        }
         window.addEventListener('resize', function(){
           resize();
           initDomFlakes();

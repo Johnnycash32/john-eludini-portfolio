@@ -15,3 +15,9 @@ All from the OpenClipart library (CC0 public domain dedication), retrieved 2026-
 
 Used as canvas sprites at the existing walker sizes; the original canvas-drawn characters remain in the code as fallback artwork if an image fails to load.
 - Elf walker artwork reverted to the original canvas-drawn character (2026-12-14 feedback); the OpenClipart elf sprite was removed.
+
+## Santa walk animation (DOM-synced to existing walker)
+
+- `characters/santa-walk.webp` — 'Free Walking Santa Animation' by Ahmed Butt via LottieFiles: https://lottiefiles.com/free-animation/walking-santa-cybr52S3lk (source GIF: https://assets-v2.lottiefiles.com/a/1dcd90c2-1184-11ee-9f31-739121740b14/jc2vqdmTHc.gif)
+- Licence: Lottie Simple License (FL 9.13.21) https://lottiefiles.com/page/license — use/modify/distribute incl. commercial; attribution encouraged (credited in site footer).
+- Processing: white background keyed out, ground-shadow band cropped, resized to 200px height, converted to animated WebP (46 frames).
