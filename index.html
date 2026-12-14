@@ -151,13 +151,15 @@
     /* Restored snow accumulation: irregular layered snowbanks (defs right after <body>) */
     .snow-capped{position:relative}
     .button.primary{padding-top:14px}
-    .snow-cap{position:absolute;left:-5px;right:-5px;top:0;height:16px;transform:translateY(-62%);pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(3,20,35,.28))}
+    .snow-cap{position:absolute;left:-5px;right:-5px;top:0;height:16px;transform:translateY(calc(-100% + 2px));pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(3,20,35,.28))}
     .snow-cap svg{display:block;width:100%;height:100%}
     .snow-cap--wide{height:clamp(22px,3vw,32px)}
-    .frame-bar{padding-top:25px}
-    .frame-bar .snow-cap{left:-2px;right:-2px;top:0;margin-left:0;transform:none;height:26px}
+    .frame{padding-top:22px}
+    .frame-bar .snow-cap{left:-2px;right:-2px;top:-22px;margin-left:0;transform:none;height:22px}
+    .terminal .frame-bar{padding-top:22px}
+    .terminal .frame-bar .snow-cap{top:0;height:20px}
     .navlinks a{position:relative}
-    .snow-cap--nav{left:0;right:0;top:-4px;height:9px;transform:none;filter:drop-shadow(0 1px 1px rgba(3,20,35,.25))}
+    .snow-cap--nav{left:0;right:0;top:-8px;height:9px;transform:none;filter:drop-shadow(0 1px 1px rgba(3,20,35,.25))}
     .snow-capped:focus-visible .snow-cap,.navlinks a:focus-visible .snow-cap{opacity:.25}
     .frame img.main{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#0b1a2e}
     .frame img.main.contain{object-fit:contain;background:#0e2238}
@@ -1378,7 +1380,6 @@
           ctx.restore();
         }
         var spriteDefs = {
-          elf: { src: 'assets/seasonal/characters/elf.svg', iw: 680, ih: 920, fx: 0.006, fy: 0.009, fw: 0.982, fh: 0.982, dh: 35 },
           santa: { src: 'assets/seasonal/characters/santa.svg', iw: 520, ih: 520, fx: 0.071, fy: 0.018, fw: 0.841, fh: 0.953, dh: 38 },
           penguin: { src: 'assets/seasonal/characters/penguin.svg', iw: 438, ih: 722, fx: 0.006, fy: 0.007, fw: 0.982, fh: 0.986, dh: 32 }
         };
@@ -1391,8 +1392,9 @@
         function drawSprite(kind, footY){
           var im = sprites[kind], d = spriteDefs[kind];
           if (!im || !im.complete || !(im.naturalWidth > 0)) return false;
-          var dw = d.dh * (d.fw * d.iw) / (d.fh * d.ih);
-          ctx.drawImage(im, d.fx * d.iw, d.fy * d.ih, d.fw * d.iw, d.fh * d.ih, -dw / 2, footY - d.dh, dw, d.dh);
+          var iw = im.naturalWidth, ih = im.naturalHeight;
+          var dw = d.dh * (d.fw * iw) / (d.fh * ih);
+          ctx.drawImage(im, d.fx * iw, d.fy * ih, d.fw * iw, d.fh * ih, -dw / 2, footY - d.dh, dw, d.dh);
           return true;
         }
         function drawPenguinWalker(x, baseY, dir, light, t, ph){
@@ -1464,8 +1466,6 @@
           ctx.save();
           ctx.translate(x, baseY - bob);
           ctx.scale(dir, 1);
-          ctx.rotate(Math.sin(cyc) * 0.05);
-          if (drawSprite('elf', 0)) { ctx.restore(); return; }
           ctx.lineCap = 'round';
           ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.6;
           ctx.beginPath(); ctx.moveTo(-1, -9); ctx.lineTo(swing, 0); ctx.moveTo(2, -9); ctx.lineTo(-swing, 0); ctx.stroke();

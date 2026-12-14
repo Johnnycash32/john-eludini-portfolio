@@ -10,8 +10,8 @@
 
 All from the OpenClipart library (CC0 public domain dedication), retrieved 2026-12-14:
 
-- `characters/santa.svg` — 'Black Santa', https://openclipart.org/detail/339462/black-santa/
-- `characters/elf.svg` — 'Christmas Elf', https://openclipart.org/detail/312501/christmas-elf/
-- `characters/penguin.svg` — 'Penguin with scarf', https://openclipart.org/detail/334399/penguin-with-scarf/
+- `characters/santa.svg` â€” 'Black Santa', https://openclipart.org/detail/339462/black-santa/
+- `characters/penguin.svg` â€” 'Penguin with scarf', https://openclipart.org/detail/334399/penguin-with-scarf/
 
 Used as canvas sprites at the existing walker sizes; the original canvas-drawn characters remain in the code as fallback artwork if an image fails to load.
+- Elf walker artwork reverted to the original canvas-drawn character (2026-12-14 feedback); the OpenClipart elf sprite was removed.
